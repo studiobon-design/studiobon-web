@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+  <title>STUDIO BON | 스튜디오본</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-base: #0e0e10;
+      --bg-surface: #151518;
+      --bg-elevated: #1e1e23;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.14);
+      --line-subtle: rgba(255, 255, 255, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* 모바일 자동 링크 색상 방지 */
+    a[href^="tel"],
+    a[href^="mailto"],
+    .no-autolink {
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 14, 16, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      padding: 6px 10px;
+      background: var(--bg-surface);
+      border-radius: 8px;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px 24px 24px;
+      background: var(--bg-base);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero (버튼 제거, 간결한 슬로건) */
+    .hero {
+      padding: 76px 0 48px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      word-break: keep-all;
+    }
+
+    .hero p {
+      margin-top: 18px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      word-break: keep-all;
+    }
+
+    /* Section Common */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      word-break: keep-all;
+    }
+
+    /* Portfolio */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-elevated);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0e0e10;
+      font-weight: 600;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .work-card {
+      background: var(--bg-surface);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-elevated);
+    }
+
+    .work-thumb {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+
+    .work-cat-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      z-index: 1;
+    }
+
+    .work-thumb-code {
+      font-size: 2rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.12);
+      letter-spacing: -0.04em;
+      align-self: flex-end;
+      z-index: 1;
+    }
+
+    .work-body {
+      padding: 18px 20px 22px;
+    }
+
+    .work-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .work-meta {
+      font-size: 0.84rem;
+      color: var(--text-dim);
+    }
+
+    /* Services — 은유적 속초 맵 */
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .map-canvas {
+      background: var(--bg-surface);
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .map-top-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .sokcho-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .map-node circle.halo {
+      fill: rgba(251, 191, 36, 0.15);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .map-node circle.dot {
+      fill: #52525b;
+      transition: fill 0.25s ease, r 0.25s ease;
+    }
+
+    .map-node text {
+      fill: #a1a1aa;
+      font-size: 12px;
+      font-weight: 500;
+      transition: fill 0.25s ease;
+    }
+
+    .map-node.active circle.halo,
+    .map-node:hover circle.halo {
+      opacity: 1;
+    }
+
+    .map-node.active circle.dot,
+    .map-node:hover circle.dot {
+      fill: var(--accent);
+    }
+
+    .map-node.active text,
+    .map-node:hover text {
+      fill: #ffffff;
+      font-weight: 700;
+    }
+
+    .service-panel {
+      background: var(--bg-surface);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .zone-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .zone-tab {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .zone-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .panel-landmark {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .panel-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .panel-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .panel-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .panel-list li {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      background: var(--bg-elevated);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .panel-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #0e0e10;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: opacity 0.2s ease;
+    }
+
+    .panel-cta:hover {
+      opacity: 0.9;
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .process-step {
+      background: var(--bg-surface);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--bg-surface);
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .contact-copy h2 {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .contact-copy p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-btn {
+      padding: 13px 20px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      background: var(--accent);
+      color: #0e0e10;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding: 40px 0 56px;
+      border-top: 1px solid var(--line-subtle);
+      color: var(--text-dim);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-info p {
+      margin-bottom: 4px;
+    }
+
+    .footer-brand {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 8px !important;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 600px;
+      overflow: hidden;
+    }
+
+    .modal-visual {
+      height: 220px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #1b1b20, #25252d);
+    }
+
+    .modal-close {
+      align-self: flex-end;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .modal-body {
+      padding: 26px;
+    }
+
+    .modal-cat {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .modal-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      background: var(--bg-elevated);
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .modal-meta-grid span {
+      display: block;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      margin-bottom: 2px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent);
+      color: #0e0e10;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .services-layout {
+        grid-template-columns: 1fr;
+      }
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-block;
+      }
+      .hero {
+        padding: 56px 0 36px;
+      }
+      .portfolio-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-box {
+        padding: 28px 24px;
+      }
+      .zone-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>STUDIO BON</span>
+      </a>
+      <nav>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">Menu</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero-eyebrow">Design Studio · Sokcho to Nationwide</p>
+        <h1>행사의 순간부터 브랜드의 완성까지,<br />공간에 남는 디자인을 만듭니다.</h1>
+        <p>스튜디오본은 행사 스크린·LED 디자인, 브랜딩 및 패키지, 옥외 광고 제작·설치, 3D 모델링까지 하나로 연결하는 디자인 스튜디오입니다.</p>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Portfolio</p>
+            <h2 class="section-title">작업물 아카이브</h2>
+          </div>
+          <p class="section-desc">분야별 필터를 눌러 스튜디오본의 다양한 프로젝트 구성을 살펴보세요.</p>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="event">행사·스크린</button>
+          <button class="filter-btn" data-filter="branding">브랜딩·CI/BI</button>
+          <button class="filter-btn" data-filter="package">패키지·인쇄물</button>
+          <button class="filter-btn" data-filter="ad">광고·설치</button>
+          <button class="filter-btn" data-filter="3d">3D·영상</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <!-- Services: 은유적 속초 맵 -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Services · Sokcho Map</p>
+            <h2 class="section-title">사업 영역 지도</h2>
+          </div>
+          <p class="section-desc">속초의 지형을 은유적으로 담아낸 맵입니다. 각 구역을 클릭하면 스튜디오본의 4대 핵심 영역을 확인할 수 있습니다.</p>
+        </div>
+
+        <div class="services-layout">
+          <!-- 은유적 속초 SVG 맵 -->
+          <div class="map-canvas">
+            <div class="map-top-note">
+              <span>EAST SEA · SOKCHO BASE</span>
+              <span>38°12′N 128°35′E</span>
+            </div>
+
+            <svg class="sokcho-svg" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="스튜디오본 은유적 속초 맵">
+              <!-- 배경 그리드 -->
+              <defs>
+                <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="380" rx="12" fill="url(#grid)" />
+
+              <!-- 설악 능선 (좌측 지형 은유) -->
+              <path d="M0 380 L0 120 L70 90 L135 160 L195 110 L255 210 L210 380 Z" fill="rgba(255,255,255,0.035)" />
+
+              <!-- 동해 바다 (우측 해안선 은유) -->
+              <path d="M475 0 C455 95, 515 165, 495 255 C480 315, 510 350, 520 380 L640 380 L640 0 Z" fill="rgba(251,191,36,0.045)" />
+
+              <!-- 청초호 (중앙 호수 은유) -->
+              <path d="M295 215 C315 180, 395 185, 415 225 C430 255, 385 285, 330 278 C295 272, 280 245, 295 215 Z" fill="rgba(255,255,255,0.05)" />
+
+              <!-- 해안도로 및 연결 축 -->
+              <path d="M450 28 C435 110, 485 185, 465 270 C455 315, 470 348, 480 375" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-dasharray="4 4" />
+              <line x1="150" y1="185" x2="360" y2="230" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+              <line x1="335" y1="108" x2="360" y2="230" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+              <line x1="360" y1="230" x2="470" y2="165" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+
+              <!-- 노드 1: 청초호 / 엑스포 광장 (행사·스크린) -->
+              <g class="map-node active" data-zone="event" transform="translate(360, 230)">
+                <circle class="halo" r="28" />
+                <circle class="dot" r="8" />
+                <text x="0" y="34" text-anchor="middle">청초호 · 행사/스크린</text>
+              </g>
+
+              <!-- 노드 2: 로데오·중앙 거리 (브랜딩·패키지) -->
+              <g class="map-node" data-zone="branding" transform="translate(335, 108)">
+                <circle class="halo" r="28" />
+                <circle class="dot" r="8" />
+                <text x="0" y="-18" text-anchor="middle">도심 거리 · 브랜딩/패키지</text>
+              </g>
+
+              <!-- 노드 3: 해안도로 / 동해대로 (광고·설치) -->
+              <g class="map-node" data-zone="ad" transform="translate(470, 165)">
+                <circle class="halo" r="28" />
+                <circle class="dot" r="8" />
+                <text x="0" y="-18" text-anchor="middle">해안도로 · 광고/설치</text>
+              </g>
+
+              <!-- 노드 4: 설악 / 청호 베이스캠프 (3D·영상) -->
+              <g class="map-node" data-zone="3d" transform="translate(150, 185)">
+                <circle class="halo" r="28" />
+                <circle class="dot" r="8" />
+                <text x="0" y="34" text-anchor="middle">설악 · 3D/영상</text>
+              </g>
+            </svg>
+
+            <div class="map-top-note" style="margin-bottom:0; margin-top:12px;">
+              <span>클릭 또는 탭으로 구역 전환</span>
+              <span id="mapZoneCode">ZONE 01 / EVENT</span>
+            </div>
+          </div>
+
+          <!-- 우측 서비스 설명 패널 -->
+          <div class="service-panel">
+            <div>
+              <div class="zone-tabs" id="zoneTabs">
+                <button class="zone-tab active" data-zone="event">청초호 · 행사/스크린</button>
+                <button class="zone-tab" data-zone="branding">도심 · 브랜딩/패키지</button>
+                <button class="zone-tab" data-zone="ad">해안도로 · 광고/설치</button>
+                <button class="zone-tab" data-zone="3d">설악 · 3D/영상</button>
+              </div>
+
+              <div style="margin-top:28px;">
+                <p class="panel-landmark" id="panelLandmark">청초호 수변 / 엑스포 광장</p>
+                <h3 class="panel-title" id="panelTitle">행사 스크린 · LED 디자인</h3>
+                <p class="panel-desc" id="panelDesc">축제, 컨벤션, 포럼, 야외 무대에 최적화된 대형 LED 스크린 그래픽과 현장 비주얼 키비주얼을 기획·제작합니다.</p>
+                <ul class="panel-list" id="panelList">
+                  <li>무대 메인 LED</li>
+                  <li>행사 키비주얼</li>
+                  <li>포스터·리플렛</li>
+                  <li>PPT·발표 자료</li>
+                </ul>
+              </div>
+            </div>
+
+            <button class="panel-cta" id="panelCta" data-filter="event">이 영역 포트폴리오 보기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Process</p>
+            <h2 class="section-title">작업 진행 방식</h2>
+          </div>
+          <p class="section-desc">지역 안팎의 비대면 프로젝트도 명확한 단계와 일정 공유로 안정적으로 진행합니다.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <p class="step-num">01</p>
+            <h3 class="step-title">상담 및 견적</h3>
+            <p class="step-desc">프로젝트 목적, 규격, 일정, 예산을 확인하고 최적의 작업 범위와 견적을 제안합니다.</p>
+          </div>
+          <div class="process-step">
+            <p class="step-num">02</p>
+            <h3 class="step-title">기획 및 시안</h3>
+            <p class="step-desc">브랜드 성격과 현장 환경을 분석해 핵심 방향성이 담긴 시안을 제작합니다.</p>
+          </div>
+          <div class="process-step">
+            <p class="step-num">03</p>
+            <h3 class="step-title">수정 및 확정</h3>
+            <p class="step-desc">피드백을 신속하게 반영해 완성도를 높이고 최종 디자인을 확정합니다.</p>
+          </div>
+          <div class="process-step">
+            <p class="step-num">04</p>
+            <h3 class="step-title">최종 납품·설치</h3>
+            <p class="step-desc">인쇄물·현수막 제작 및 설치, 원본 데이터 납품까지 깔끔하게 마무리합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-copy">
+            <h2>새로운 프로젝트가 있으신가요?</h2>
+            <p>행사 일정이나 원하시는 작업 범위를 편하게 알려주세요. 빠르게 답변드리겠습니다.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="tel:01096816664" class="contact-btn no-autolink">모바일 010-9681-6664</a>
+            <a href="tel:050714826665" class="contact-btn no-autolink">사무실 0507-1482-6665</a>
+            <button type="button" class="contact-btn" id="copyEmailBtn">이메일 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p class="footer-brand">STUDIO BON INC. 스튜디오본</p>
+        <p>대표자. 이대열 &nbsp;|&nbsp; 사업자등록번호. 873-10-01013</p>
+        <p>주소. 강원도 속초시 청호로 8, 102-805</p>
+      </div>
+      <div class="footer-info" style="text-align:right;">
+        <p>M. <span class="no-autolink">010-9681-6664</span></p>
+        <p>T. <span class="no-autolink">0507-1482-6665</span></p>
+        <p>E. <span class="no-autolink">bigtenlee@naver.com</span></p>
+        <p style="margin-top:8px;">Copyright © 2026 STUDIO BON. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Portfolio Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-visual" id="modalVisual">
+        <button class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+        <span class="work-thumb-code" id="modalCode">01</span>
+      </div>
+      <div class="modal-body">
+        <p class="modal-cat" id="modalCat">카테고리</p>
+        <h3 class="modal-title" id="modalTitle">프로젝트 제목</h3>
+        <p class="modal-desc" id="modalDesc">프로젝트 설명이 여기에 표시됩니다.</p>
+        <div class="modal-meta-grid">
+          <div>
+            <span>클라이언트</span>
+            <strong id="modalClient">-</strong>
+          </div>
+          <div>
+            <span>작업 범위</span>
+            <strong id="modalScope">-</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">이메일 주소(bigtenlee@naver.com)가 복사되었습니다.</div>
+
+  <script>
+    const portfolioItems = [
+      {
+        id: "01",
+        category: "event",
+        catLabel: "행사·스크린",
+        title: "2026 지역 축제 메인 무대 LED 그래픽",
+        client: "지자체 문화재단",
+        scope: "키비주얼 · LED 스크린 · 무대 현수막",
+        desc: "야외 수변 광장 대형 LED 규격에 맞춘 메인 타이틀 및 프로그램별 전환 그래픽을 통합 제작했습니다.",
+        bg: "linear-gradient(135deg, #1b1b22, #2b261c)"
+      },
+      {
+        id: "02",
+        category: "event",
+        catLabel: "행사·스크린",
+        title: "비즈니스 포럼 및 컨퍼런스 비주얼 패키지",
+        client: "공공기관 · 협회",
+        scope: "행사 스크린 · PPT · 리플렛 · 명찰",
+        desc: "포럼의 전문성을 강조하는 다크 톤 키비주얼과 발표용 PPT 템플릿, 현장 안내물을 일괄 설계했습니다.",
+        bg: "linear-gradient(135deg, #181a20, #232630)"
+      },
+      {
+        id: "03",
+        category: "branding",
+        catLabel: "브랜딩·CI/BI",
+        title: "로컬 F&B 브랜드 아이덴티티 리뉴얼",
+        client: "속초 로컬 카페",
+        scope: "로고 · 컬러 시스템 · 간판 시안",
+        desc: "지역의 감성과 미니멀한 타이포그래피를 결합해 온·오프라인에서 일관되게 확장 가능한 BI를 구축했습니다.",
+        bg: "linear-gradient(135deg, #1a1816, #2b251f)"
+      },
+      {
+        id: "04",
+        category: "branding",
+        catLabel: "브랜딩·CI/BI",
+        title: "문화예술 기업 CI 및 브랜드 가이드",
+        client: "문화 콘텐츠 기업",
+        scope: "CI 개발 · 명함 · 서식류 가이드",
+        desc: "전국 단위 제휴와 B2B 미팅에 적합한 신뢰감 있는 심볼과 워드마크, 응용 규정집을 제작했습니다.",
+        bg: "linear-gradient(135deg, #19191d, #26262e)"
+      },
+      {
+        id: "05",
+        category: "package",
+        catLabel: "패키지·인쇄물",
+        title: "프리미엄 기프트 박스 패키지 디자인",
+        client: "특산품 브랜드",
+        scope: "패키지 구조 · 지기 · 인쇄 감리",
+        desc: "선물용 가치를 높이는 간결한 그래픽 레이아웃과 후가공(박/형압) 설계를 적용해 제작했습니다.",
+        bg: "linear-gradient(135deg, #1b1a17, #2c2820)"
+      },
+      {
+        id: "06",
+        category: "package",
+        catLabel: "패키지·인쇄물",
+        title: "전시·행사 통합 홍보 리플렛 및 포스터",
+        client: "지역 전시 기획사",
+        scope: "포스터 · 3단 리플렛 · 초청장",
+        desc: "복잡한 일정과 장소 정보를 한눈에 스캔할 수 있도록 명확한 그리드와 타이포 대비로 정리했습니다.",
+        bg: "linear-gradient(135deg, #17191c, #222830)"
+      },
+      {
+        id: "07",
+        category: "ad",
+        catLabel: "광고·설치",
+        title: "해안대로 주요 거점 대형 현수막 캠페인",
+        client: "관광 · 숙박 시설",
+        scope: "카피 정리 · 대형 현수막 · 현장 설치",
+        desc: "주행 중인 차량에서도 빠르게 읽히는 고대비 색채와 간결한 레이아웃으로 시인성을 극대화했습니다.",
+        bg: "linear-gradient(135deg, #191b1f, #272b33)"
+      },
+      {
+        id: "08",
+        category: "ad",
+        catLabel: "광고·설치",
+        title: "실외 사인물 및 행사장 안내 동선 그래픽",
+        client: "페스티벌 운영 사무국",
+        scope: "배너 · X배너 · 부스 현수막 · 시공",
+        desc: "넓은 야외 행사장에서 방문객이 길을 잃지 않도록 구역별 컬러 코딩과 안내 사인을 시공했습니다.",
+        bg: "linear-gradient(135deg, #1a191c, #29262d)"
+      },
+      {
+        id: "09",
+        category: "3d",
+        catLabel: "3D·영상",
+        title: "행사 무대 구조물 3D 시뮬레이션",
+        client: "이벤트 대행사",
+        scope: "3D 모델링 · 조명 시뮬레이션",
+        desc: "시공 전 무대 비율과 LED 스크린 배치를 3D로 미리 구현해 클라이언트 의사결정을 단축했습니다.",
+        bg: "linear-gradient(135deg, #16181c, #21242d)"
+      }
+    ];
+
+    const serviceZones = {
+      event: {
+        code: "ZONE 01 / EVENT",
+        landmark: "청초호 수변 / 엑스포 광장",
+        title: "행사 스크린 · LED 디자인",
+        desc: "축제, 컨벤션, 포럼, 야외 무대에 최적화된 대형 LED 스크린 그래픽과 현장 비주얼 키비주얼을 기획·제작합니다.",
+        tags: ["무대 메인 LED", "행사 키비주얼", "포스터·리플렛", "PPT·발표 자료"],
+        filter: "event"
+      },
+      branding: {
+        code: "ZONE 02 / BRANDING",
+        landmark: "도심 상권 / 로데오·중앙 거리",
+        title: "브랜딩 · 패키지 · 인쇄물",
+        desc: "로컬부터 전국 브랜드까지 오래 기억되는 CI/BI를 설계하고, 패키지·포스터·리플렛 등 실물 인쇄물로 완성합니다.",
+        tags: ["CI / BI 개발", "패키지 디자인", "브랜드 가이드", "카탈로그·인쇄"],
+        filter: "branding"
+      },
+      ad: {
+        code: "ZONE 03 / OUTDOOR AD",
+        landmark: "해안도로 / 동해대로변",
+        title: "현수막 · 옥외 광고 제작 및 설치",
+        desc: "시야가 트인 대로변과 행사 현장에서 가장 먼저 눈에 띄는 광고 디자인과 출력·현장 설치를 원스톱으로 진행합니다.",
+        tags: ["대형 현수막", "행사장 배너", "외부 사인물", "현장 시공"],
+        filter: "ad"
+      },
+      "3d": {
+        code: "ZONE 04 / 3D & MOTION",
+        landmark: "설악 능선 / 청호동 베이스캠프",
+        title: "3D 모델링 · 영상 제작",
+        desc: "무대·부스·제품을 입체적으로 시각화하는 3D 모델링과 행사 현장용 모션 그래픽·홍보 영상을 제작합니다.",
+        tags: ["무대 3D 시안", "제품 모델링", "모션 그래픽", "홍보 영상"],
+        filter: "3d"
+      }
+    };
+
+    const grid = document.getElementById("portfolioGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    function renderPortfolio(filter = "all") {
+      const list = filter === "all"
+        ? portfolioItems
+        : portfolioItems.filter(item => item.category === filter);
+
+      grid.innerHTML = list.map(item => `
+        <article class="work-card" data-id="${item.id}">
+          <div class="work-thumb" style="background: ${item.bg};">
+            <span class="work-cat-tag">${item.catLabel}</span>
+            <span class="work-thumb-code">${item.id}</span>
+          </div>
+          <div class="work-body">
+            <h3 class="work-title">${item.title}</h3>
+            <p class="work-meta">${item.client} · ${item.scope}</p>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".work-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const item = portfolioItems.find(x => x.id === card.dataset.id);
+          if (item) openModal(item);
+        });
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    // Services Map Interaction
+    const mapNodes = document.querySelectorAll(".map-node");
+    const zoneTabs = document.querySelectorAll(".zone-tab");
+    const panelLandmark = document.getElementById("panelLandmark");
+    const panelTitle = document.getElementById("panelTitle");
+    const panelDesc = document.getElementById("panelDesc");
+    const panelList = document.getElementById("panelList");
+    const panelCta = document.getElementById("panelCta");
+    const mapZoneCode = document.getElementById("mapZoneCode");
+
+    function selectZone(zoneKey) {
+      const data = serviceZones[zoneKey];
+      if (!data) return;
+
+      mapNodes.forEach(n => n.classList.toggle("active", n.dataset.zone === zoneKey));
+      zoneTabs.forEach(t => t.classList.toggle("active", t.dataset.zone === zoneKey));
+
+      mapZoneCode.textContent = data.code;
+      panelLandmark.textContent = data.landmark;
+      panelTitle.textContent = data.title;
+      panelDesc.textContent = data.desc;
+      panelList.innerHTML = data.tags.map(tag => `<li>${tag}</li>`).join("");
+      panelCta.dataset.filter = data.filter;
+    }
+
+    mapNodes.forEach(node => {
+      node.addEventListener("click", () => selectZone(node.dataset.zone));
+    });
+
+    zoneTabs.forEach(tab => {
+      tab.addEventListener("click", () => selectZone(tab.dataset.zone));
+    });
+
+    panelCta.addEventListener("click", () => {
+      const targetFilter = panelCta.dataset.filter;
+      filterBtns.forEach(b => b.classList.toggle("active", b.dataset.filter === targetFilter));
+      renderPortfolio(targetFilter);
+      document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Modal
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+
+    function openModal(item) {
+      document.getElementById("modalVisual").style.background = item.bg;
+      document.getElementById("modalCode").textContent = item.id;
+      document.getElementById("modalCat").textContent = item.catLabel;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("modalClient").textContent = item.client;
+      document.getElementById("modalScope").textContent = item.scope;
+      modalBackdrop.classList.add("open");
+    }
+
+    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    // Copy Email Toast
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const toast = document.getElementById("toast");
+    copyEmailBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("bigtenlee@naver.com");
+      } catch (e) {
+        const temp = document.createElement("textarea");
+        temp.value = "bigtenlee@naver.com";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    });
+
+    // Mobile Menu
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+    mobileMenu.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => mobileMenu.classList.remove("open"));
+    });
+
+    // Init
+    renderPortfolio("all");
+  </script>
+</body>
+</html>
