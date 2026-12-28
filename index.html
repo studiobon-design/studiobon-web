@@ -797,8 +797,7 @@
     const modalClose = document.getElementById("modalClose");
     function openModal(item) {
       const visual = document.getElementById("modalVisual");
-      visual.style.background = item.cover ? `#eef0f4 url("${item.cover}") center/cover no-repeat` : item.bg;
-      document.getElementById("modalCode").textContent = item.id;
+visual.style.background = item.cover ? `linear-gradient(180deg, rgba(17, 19, 24, 0.25) 0%, rgba(17, 19, 24, 0.55) 100%), #eef0f4 url("${item.cover}") center/cover no-repeat` : item.bg;      document.getElementById("modalCode").textContent = item.id;
       document.getElementById("modalCat").textContent = item.catLabel;
       document.getElementById("modalTitle").textContent = item.title;
       document.getElementById("modalDesc").textContent = item.summary || item.desc || "";
