@@ -179,13 +179,34 @@ window.portfolioItems = [
     ]
   },
   {
-    id: "06",
-    category: "print",
-    catLabel: "광고 & 프린트",
-    title: "전시·거리 현수막 및 사인물 설치",
-    client: "축제·행사 사무국",
-    scope: "현수막 · 배너 · 현장 시공",
-    desc: "동선 안내와 홍보 효과를 동시에 충족하는 옥외 그래픽을 제작·설치했습니다.",
-    bg: "linear-gradient(135deg, #eef3f1, #dce7e2)"
-  }
+    id: "06", // 기존 ID와 겹치지 않게 조정하세요
+    category: "print", // index.html 필터 버튼의 data-filter 값과 일치하는지 확인하세요
+    catLabel: "광고 프린팅",
+    title: "19세기 몽마르트 화가들 레플리카전 홍보물 디자인",
+    client: "속초문화예술회관 / 2025",
+    scope: "Ad & Print Media · Exhibition Design · Outdoor Advertising (전시외부 현수막, 가로등·공공게시대 현수막, 입식배너, 전자게시대 등)",
+    summary: "저희 스튜디오본은 19세기 미술의 중심지였던 몽마르트의 명화들을 선보이는 '19세기 몽마르트 화가들' 레플리카 전시회의 통합 홍보물 및 옥외 광고 디자인을 총괄했습니다. 본 프로젝트는 세계적인 거장들의 작품이 가진 고유한 색채와 예술적 감성을 온전히 보존하면서도, 도심 속 오프라인 홍보 매체에서 대중의 시선을 단숨에 사로잡을 수 있는 감각적인 비주얼 솔루션을 제안했습니다.",
+    bg: "linear-gradient(135deg, #2d2638, #4d3b52)",
+    cover: "./image/sokcho-montmartre-1.jpg",
+    blocks: [
+      { type: "image", src: "./image/sokcho-montmartre-1.jpg" },
+      { type: "image", src: "./image/sokcho-montmartre-3.jpg" },
+      { type: "image", src: "./image/sokcho-montmartre-4.jpg" },
+      { type: "image", src: "./image/sokcho-montmartre-5.jpg" },
+      { type: "image", src: "./image/sokcho-montmartre-8.png" },
+      { type: "image", src: "./image/sokcho-montmartre-9.png" },
+      { type: "image", src: "./image/sokcho-montmartre-6.jpg" },
+      { type: "image", src: "./image/sokcho-montmartre-2.jpg" },
+      {
+        type: "text",
+        heading: "DESIGN SOLUTION",
+        body: "<strong>01. Artistic Typography & Layout (예술적 타이포그래피와 레이아웃)</strong><br />명화가 지닌 클래식하고 깊이 있는 무드를 방해하지 않도록 정제되고 모던한 세리프(Serif) 계열의 타이포그래피 스타일을 구축했습니다. 전시의 핵심 정보인 장소, 기간, 관람 안내 요소들을 명확한 시각적 위계(Hierarchy)에 따라 배치하여 예술성과 정보 전달력을 동시에 확보했습니다.<br /><br /><strong>02. High-Contrast Urban Branding (도시 환경을 고려한 옥외 광고 설계)</strong><br />가로등 배너와 옥외 포스터 등 도심 한복판에 설치되는 홍보물의 특성을 고려하여 가시성을 극대화했습니다. 몽마르트 화가들의 대표작인 르누아르의 작품을 활용한 화사하고 따뜻한 색감과, 이와 대비되는 선명한 블루·핑크 컬러 블록 스키마를 영리하게 매칭하여 멀리서도 전시의 존재감이 돋보이도록 유도했습니다."
+      },
+      {
+        type: "text",
+        heading: "PROJECT REVIEW",
+        body: "가로등 배너를 포함한 옥외 광고물과 리플렛, 포스터 등 전시 전반을 아우르는 통합 비주얼 브랜딩을 성공적으로 구현했습니다. 명화의 감동을 오프라인 거리에서부터 관람객에게 미리 전달하며, 문화 예술 행사의 격을 높이고 전시 흥행에 기여한 스튜디오본의 대표적인 전시 홍보 광고 디자인 사례입니다."
+      }
+    ]
+  },
 ];
