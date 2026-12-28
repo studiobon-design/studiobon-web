@@ -40,26 +40,28 @@ window.portfolioItems = [
     ]
   },
  {
-    id: "02", // 기존 ID와 겹치지 않게 조정
+    id: "02",
     category: "event",
     catLabel: "행사 미디어 & 영상",
-    title: "속초 참전용사 이야기 : 속초시 6.25전쟁 기념 영상",
-    client: "속초시청 / 2026",
-    scope: "인터뷰 연출 · 기념영상 · 현장 송출",
-    summary: "속초 6·25 참전용사의 기록과 현장 상영용 기념 영상을 제작했습니다.",
+    title: "속초 참전용사 이야기 : 6.25전쟁 동부전선 전투, 속초 수복 스토리 - 속초시 6.25전쟁 기념식 영상",
+    client: "속초시청 / 2026.06.25",
+    scope: "AI 애니메이션 · 인터뷰 연출 · 기념영상",
+    summary: "속초 동부전선 수복 작전을 AI 애니메이션으로 복원하고 참전용사의 육성 증언을 담은 6·25전쟁 기념 다큐멘터리 영상입니다.",
     bg: "linear-gradient(135deg, #1b1e24, #2d333d)",
     cover: "./image/2026-625sokcho.jpg",
-    youtubeId: "여기에_유튜브_영상_ID",
+    youtubeId: "qQAaVo2SL88",
+    startAt: 10,
     blocks: [
       {
         type: "youtube",
-        youtubeId: "여기에_유튜브_영상_ID",
-        caption: "속초 6·25 참전용사 기념 영상 (YouTube)"
+        youtubeId: "qQAaVo2SL88",
+        startAt: 10,
+        caption: "00:00 애니메이션 · 01:00 인터뷰 · 02:00 노병의 증언 · 02:40 참전비·현충탑"
       },
       {
         type: "text",
         heading: "PROJECT OVERVIEW",
-        body: "현장 스크린 상영과 온라인 아카이브를 함께 고려해 인터뷰 구성과 자막·타이포그래피를 설계했습니다."
+        body: "양양·속초·고성 수복 작전 역사와 설악산 전투 증언을 기록한 현장 상영 및 아카이브용 기념 영상입니다."
       }
     ]
   },
