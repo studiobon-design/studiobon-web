@@ -129,13 +129,13 @@
     }
     .work-thumb.has-cover::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(17,19,24,0.36) 0%, rgba(17,19,24,0.12) 100%);
+      background: linear-gradient(180deg, rgba(17,19,24,0.34) 0%, rgba(17,19,24,0.12) 100%);
     }
     .work-cat-tag, .work-thumb-code { position: relative; z-index: 1; }
     .work-cat-tag { font-size: 0.74rem; font-weight: 700; color: var(--accent); }
     .work-thumb.has-cover .work-cat-tag { color: #ffffff; }
     .work-thumb-code { font-size: 2rem; font-weight: 700; color: rgba(17, 19, 24, 0.14); align-self: flex-end; }
-    .work-thumb.has-cover .work-thumb-code { color: rgba(255, 255, 255, 0.45); }
+    .work-thumb.has-cover .work-thumb-code { color: rgba(255, 255, 255, 0.55); }
     .work-body { padding: 18px 20px 22px; }
     .work-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; word-break: keep-all; }
     .work-meta { font-size: 0.84rem; color: var(--dim); }
@@ -157,20 +157,24 @@
     }
 
     .service-banner {
-      margin-top: 22px; background: var(--surface); border-radius: 18px; padding: 26px 30px;
+      margin-top: 22px; background: var(--surface); border-radius: 18px; padding: 28px 32px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
     }
-    .service-banner p { font-size: 0.95rem; color: var(--muted); max-width: 760px; word-break: keep-all; }
-    .service-banner strong { color: var(--text); }
+    .service-banner-copy { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
+    .service-banner-title { font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .service-banner-desc { font-size: 0.95rem; color: var(--muted); word-break: keep-all; }
     .about-link-btn {
-      padding: 12px 18px; border-radius: 10px; background: var(--text);
-      color: #ffffff; font-size: 0.88rem; font-weight: 600; white-space: nowrap;
+      padding: 13px 22px; border-radius: 10px; background: var(--text);
+      color: #ffffff; font-size: 0.9rem; font-weight: 600; white-space: nowrap;
     }
+    .about-link-btn:hover { opacity: 0.9; }
 
-    /* Footer */
+    /* Footer (Black Background) */
     footer {
-      margin-top: 48px; padding: 44px 0 56px;
-      border-top: 1px solid var(--line); color: var(--dim); font-size: 0.86rem;
+      margin-top: 64px; padding: 52px 0 64px;
+      background: #111318;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.86rem;
     }
     .footer-inner {
       display: grid;
@@ -178,25 +182,28 @@
       gap: 28px 40px;
       align-items: start;
     }
-    .footer-brand { color: var(--text); font-weight: 700; font-size: 0.94rem; margin-bottom: 8px; }
-    .footer-info p { margin-bottom: 4px; line-height: 1.65; }
+    .footer-brand { color: #ffffff; font-weight: 700; font-size: 0.96rem; margin-bottom: 10px; }
+    .footer-info p { margin-bottom: 4px; line-height: 1.7; }
     .footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-    .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .footer-actions { display: flex; margin-top: 14px; }
     .footer-btn {
-      padding: 9px 14px; border-radius: 9px; background: var(--surface);
-      color: var(--text); font-size: 0.84rem; font-weight: 600;
+      padding: 10px 18px; border-radius: 9px;
+      background: #ffffff;
+      color: #111318;
+      font-size: 0.85rem; font-weight: 700;
+      transition: opacity 0.2s ease;
     }
-    .footer-btn:hover { background: var(--surface-2); }
+    .footer-btn:hover { opacity: 0.9; }
 
-    /* Modal (이미지 + 텍스트 스토리 지원) */
+    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(17, 19, 24, 0.56); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal-content {
-      background: var(--bg); border-radius: 20px; width: 100%; max-width: 720px;
-      max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+      background: var(--bg); border-radius: 20px; width: 100%; max-width: 780px;
+      max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
     }
     .modal-visual {
       height: 220px; flex-shrink: 0; padding: 24px;
@@ -205,20 +212,20 @@
     }
     .modal-close {
       align-self: flex-end; width: 34px; height: 34px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9); color: var(--text); font-weight: 700;
+      background: rgba(255, 255, 255, 0.92); color: var(--text); font-weight: 700;
     }
-    .modal-body { padding: 26px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .modal-body { padding: 28px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .modal-cat { font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-    .modal-title { font-size: 1.42rem; font-weight: 700; margin-bottom: 12px; word-break: keep-all; }
-    .modal-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; word-break: keep-all; }
+    .modal-title { font-size: 1.48rem; font-weight: 700; margin-bottom: 12px; word-break: keep-all; }
+    .modal-desc { color: var(--muted); font-size: 0.96rem; margin-bottom: 20px; word-break: keep-all; line-height: 1.7; }
     .modal-meta-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
-      background: var(--surface); padding: 16px; border-radius: 12px; font-size: 0.85rem;
-      margin-bottom: 24px;
+      background: var(--surface); padding: 16px; border-radius: 12px; font-size: 0.86rem;
+      margin-bottom: 26px;
     }
     .modal-meta-grid span { display: block; color: var(--dim); font-size: 0.75rem; margin-bottom: 2px; }
 
-    .modal-story { display: flex; flex-direction: column; gap: 22px; }
+    .modal-story { display: flex; flex-direction: column; gap: 20px; }
     .modal-figure img {
       width: 100%; height: auto; display: block; border-radius: 12px;
       background: var(--surface);
@@ -227,14 +234,15 @@
       margin-top: 8px; font-size: 0.82rem; color: var(--dim);
     }
     .modal-text-block {
-      background: var(--surface); padding: 18px 20px; border-radius: 12px;
+      background: var(--surface); padding: 20px 22px; border-radius: 12px;
     }
     .modal-text-block h4 {
-      font-size: 0.96rem; font-weight: 700; color: var(--text); margin-bottom: 6px;
+      font-size: 0.98rem; font-weight: 700; color: var(--text); margin-bottom: 8px;
     }
     .modal-text-block p {
-      font-size: 0.92rem; color: var(--muted); line-height: 1.65; word-break: keep-all;
+      font-size: 0.93rem; color: var(--muted); line-height: 1.7; word-break: keep-all; margin-bottom: 8px;
     }
+    .modal-text-block p:last-child { margin-bottom: 0; }
 
     /* Toast */
     .toast {
@@ -257,9 +265,10 @@
       .br-pc { display: none; }
       section { padding: 52px 0; }
       .portfolio-grid, .services-grid { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr; gap: 20px; }
-      .footer-actions { width: 100%; }
-      .footer-btn { flex: 1; text-align: center; }
+      .service-banner { padding: 24px; }
+      .about-link-btn { width: 100%; text-align: center; }
+      .footer-inner { grid-template-columns: 1fr; gap: 22px; }
+      .footer-actions, .footer-btn { width: 100%; text-align: center; }
       .modal-body { padding: 20px; }
       .modal-meta-grid { grid-template-columns: 1fr; }
     }
@@ -370,10 +379,11 @@
         </div>
 
         <div class="service-banner">
-          <p>
-            <strong>강원영동권 &amp; 전국 파트너십:</strong> 키비주얼 기획과 기념영상을 일원화해 비용 부담은 낮추고 행사의 격조를 높입니다. 속초·양양·고성·인제·강릉 등 강원영동권 관공서 및 공공단체 프로젝트를 중심으로 운영합니다.
-          </p>
-          <a href="./about.html" class="about-link-btn">About 자세히 보기</a>
+          <div class="service-banner-copy">
+            <h3 class="service-banner-title">강원영동권 &amp; 전국 파트너십</h3>
+            <p class="service-banner-desc">강원영동권 관공서 및 협회, 단체, 기업 프로젝트를 중심으로 운영되고 있습니다.</p>
+          </div>
+          <a href="./about.html" class="about-link-btn">About STUDIO BON</a>
         </div>
       </div>
     </section>
@@ -391,8 +401,7 @@
         <p>T. <span class="no-autolink">0507-1482-6665</span></p>
         <p>E. <span class="no-autolink">bigtenlee@naver.com</span></p>
         <div class="footer-actions">
-          <a href="./about.html" class="footer-btn">About 페이지</a>
-          <button type="button" class="footer-btn" id="copyEmailBtn">이메일 복사</button>
+          <button type="button" class="footer-btn" id="copyEmailBtn">이메일 주소 복사</button>
         </div>
       </div>
     </div>
@@ -409,8 +418,8 @@
         <h3 class="modal-title" id="modalTitle">프로젝트 제목</h3>
         <p class="modal-desc" id="modalDesc">프로젝트 설명</p>
         <div class="modal-meta-grid">
-          <div><span>클라이언트</span><strong id="modalClient">-</strong></div>
-          <div><span>작업 범위</span><strong id="modalScope">-</strong></div>
+          <div><span>CLIENT</span><strong id="modalClient">-</strong></div>
+          <div><span>SERVICE</span><strong id="modalScope">-</strong></div>
         </div>
         <div class="modal-story" id="modalStory"></div>
       </div>
@@ -420,53 +429,42 @@
   <div class="toast" id="toast">이메일 주소(bigtenlee@naver.com)가 복사되었습니다.</div>
 
   <script>
-    // 샘플 이미지 생성용 헬퍼 (실제 이미지 업로드 후에는 "./images/파일명.jpg"로 교체하세요)
-    function sampleImg(title, sub, bg1, bg2) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='760' viewBox='0 0 1200 760'>
-        <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${bg1}'/><stop offset='100%' stop-color='${bg2}'/></linearGradient></defs>
-        <rect width='1200' height='760' fill='url(#g)'/>
-        <text x='72' y='340' fill='#111318' font-family='Pretendard,sans-serif' font-size='56' font-weight='700'>${title}</text>
-        <text x='72' y='412' fill='#525866' font-family='Pretendard,sans-serif' font-size='30'>${sub}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
     const portfolioItems = [
       {
         id: "01",
-        category: "event",
-        catLabel: "행사 미디어 & 영상",
-        title: "지역 기념행사 무대 키비주얼 및 LED 송출 (샘플)",
-        client: "지자체 · 문화재단",
-        scope: "키비주얼 · LED 그래픽 · QR 참여 · 인쇄물",
-        summary: "메인 무대 LED 그래픽부터 식순 리플렛, 현장 QR 의견 수렴 화면까지 하나의 톤으로 연결한 샘플 프로젝트입니다.",
-        bg: "linear-gradient(135deg, #eef0f4, #dfe4ec)",
-        cover: sampleImg("01. MAIN LED KEY VISUAL", "무대 메인 스크린 & 키비주얼 샘플 이미지", "#e7eaf0", "#d4dae4"),
+        category: "print",
+        catLabel: "광고 & 프린트",
+        title: "2025년 하반기 속초 경제동향 보고서 책자 디자인 및 제작",
+        client: "속초시청 지역경제과 / 2026",
+        scope: "Editorial Design, Information Graphics, Print Production",
+        summary: "속초시청 지역경제과에서 의뢰한 '2025년 하반기 속초 경제동향 보고서' 책자의 전략적 편집 디자인과 인쇄 제작을 수행했습니다. 본 프로젝트는 기존 행정 보고서의 딱딱하고 복잡한 텍스트 중심 구성을 탈피하여, 지역 경제의 흐름과 주요 지표들을 정책 결정자 및 시민들이 직관적으로 이해할 수 있도록 시각적 스토리텔링을 적용한 정보 디자인 솔루션을 제안했습니다.",
+        bg: "linear-gradient(135deg, #f5f2eb, #eae3d4)",
+        cover: "./image/sokcho-economy-1.jpg",
         blocks: [
+          { type: "image", src: "./image/sokcho-economy-1.jpg" },
+          { type: "image", src: "./image/sokcho-economy-2.jpg" },
+          { type: "image", src: "./image/sokcho-economy-3.jpg" },
+          { type: "image", src: "./image/sokcho-economy-4.jpg" },
+          { type: "image", src: "./image/sokcho-economy-5.jpg" },
+          { type: "image", src: "./image/sokcho-economy-6.jpg" },
+          { type: "image", src: "./image/sokcho-economy-7.jpg" },
+          { type: "image", src: "./image/sokcho-economy-8.jpg" },
+          { type: "image", src: "./image/sokcho-economy-9.jpg" },
+          { type: "image", src: "./image/sokcho-economy-10.jpg" },
           {
-            type: "image",
-            src: sampleImg("STAGE SCREEN 01", "야외·실내 대형 LED 규격 시안 (클릭 시 스크롤 확인)", "#e8ecf2", "#cfd7e3"),
-            caption: "이미지 1 — 메인 무대 LED 송출 화면 시안 예시"
+            type: "text",
+            heading: "DESIGN SOLUTION",
+            body: "<strong>Data Infographics · 맞춤형 인포그래픽</strong><br />통계 수치와 도표들을 시인성을 고려한 정교한 인포그래픽으로 재구축했습니다. 수산, 관광, 물가 등 복잡한 지표들을 데이터의 정확성을 기반으로 시각화하여 정보의 가독성과 데이터 인식 속도를 획기적으로 높였습니다."
           },
           {
             type: "text",
-            heading: "기획 포인트",
-            body: "행사장 좌석 거리와 조명 환경을 고려해 고대비 타이포그래피와 넓은 여백을 확보했습니다. 하나의 키비주얼을 무대·포스터·리플렛에 동일하게 전개해 일관된 인상을 줍니다."
-          },
-          {
-            type: "image",
-            src: sampleImg("PRINT & BANNER 02", "현수막 · 포스터 · 식순 리플렛 연동 시안", "#f2ede7", "#e3d9cc"),
-            caption: "이미지 2 — 현장 홍보물(인쇄·현수막) 확장 예시"
+            heading: "Editorial Precision Grid · 신뢰감을 주는 편집 레이아웃",
+            body: "하반기 계절성을 반영한 디자인으로 신뢰성과 속초바다를 의미하는 딥 틸(Deep Teal) 컬러와 수확, 가을, 경제적 가치를 의미하는 골드(Gold) 컬러를 메인으로 사용하여 세련된 시각적 대비를 주었습니다. 가변형 폰트 시스템과 철저한 그리드 설계를 통해 정보가 많은 페이지에서도 시각적 피로도를 최소화하여 보기 편한 고퀄리티 보고서를 추구했습니다."
           },
           {
             type: "text",
-            heading: "QR 스마트 인터랙션",
-            body: "참석자가 모바일로 QR코드를 스캔해 응원 메시지나 설문을 남기면, 현장 스크린과 연계해 행사 참여도를 높이는 흐름으로 구성했습니다."
-          },
-          {
-            type: "image",
-            src: sampleImg("QR INTERACTION 03", "모바일 참여 화면 & 현장 스크린 연동 예시", "#eaf2ef", "#d3e3dd"),
-            caption: "이미지 3 — QR 기반 현장 의견 수집 안내 화면 예시"
+            heading: "PROJECT REVIEW",
+            body: "정교한 데이터 비주얼 솔루션과 고해상도 인쇄 감리를 거쳐 시각적 심미성과 공공 행정의 기능성을 동시에 만족시키는 완성도 높은 결과물로 발간되었습니다. 지역 경제 현황을 명확하게 브랜딩한 스튜디오본의 대표적인 편집 디자인 사례입니다."
           }
         ]
       },
