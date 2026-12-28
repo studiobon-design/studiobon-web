@@ -276,9 +276,23 @@
       max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
     }
     .modal-visual {
+      position: relative;
+      overflow: hidden;
       height: 220px; flex-shrink: 0; padding: 24px;
       display: flex; flex-direction: column; justify-content: space-between;
       background-size: cover; background-position: center;
+    }
+    .modal-visual > * {
+      position: relative;
+      z-index: 2;
+    }
+    .modal-visual .work-thumb-code {
+      align-self: flex-end;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
     .modal-close {
       align-self: flex-end; width: 34px; height: 34px; border-radius: 50%;
