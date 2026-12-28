@@ -93,11 +93,45 @@ window.portfolioItems = [
     id: "04",
     category: "business",
     catLabel: "비즈니스 디자인",
-    title: "브랜드 아이덴티티(BI/CI) 및 웹 가이드",
-    client: "로컬·전국 브랜드",
-    scope: "BI/CI · 가이드 · 웹 관리",
-    desc: "온·오프라인 접점에서 동일하게 유지되는 심볼과 타이포그래피 기준을 정립했습니다.",
-    bg: "linear-gradient(135deg, #f2f3f5, #e3e6eb)"
+    title: "콤팩트시티 속초 시정보고회 전략 기획 및 프리젠테이션 디자인",
+    client: "속초시청 기획예산과 / 2026",
+    scope: "전략기획 디자인 · 프리젠테이션 디자인 · 인포그래픽 및 편집 디자인 · 행사미디어연출",
+    summary: "속초시의 미래 비전을 제시하는 '시정보고회'의 핵심 발표 자료 기획 및 디자인을 진행했습니다. '콤팩트시티 속초'라는 방대한 미래 계획을 시민과 관계자들이 직관적으로 이해할 수 있도록, 복잡한 데이터의 인포그래픽화와 설득력 있는 시각적 스토리텔링을 구축하는 데 집중했습니다. 특히 시장님의 스피치 동선에 맞춘 화면 구성으로 보고회의 몰입도를 극대화할 수 있도록 디자인했습니다.",
+    bg: "linear-gradient(135deg, #1b2230, #2f3b52)",
+    cover: "./image/sokcho-compactcity-1.jpg",
+    blocks: [
+      { type: "image", src: "./image/sokcho-compactcity-1.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-20.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-21.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-2.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-3.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-4.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-5.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-6.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-7.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-8.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-9.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-10.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-11.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-12.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-13.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-14.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-15.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-16.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-17.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-18.jpg" },
+      { type: "image", src: "./image/sokcho-compactcity-19.jpg" },
+      {
+        type: "text",
+        heading: "DESIGN KEYWORD",
+        body: "속초의 지역적 특색과 미래 지향적인 스마트 도시의 이미지를 결합하여, 신뢰감 있고 역동적인 'Visionary Sokcho'를 컨셉으로 디자인했습니다.<br /><br /><strong>Clear Insight · 명확한 통찰</strong><br />방대한 도시 계획 데이터를 한눈에 파악할 수 있도록 지도 기반의 인포그래픽과 체계적인 다이어그램을 사용하여 정보 전달의 명확성을 확보했습니다.<br /><br /><strong>Future Blue · 미래를 향한 신뢰</strong><br />속초의 바다와 스마트 시티의 깨끗한 이미지를 상징하는 'Deep Blue' 컬러를 메인으로 선정하여, 시정 보고의 무게감과 미래에 대한 긍정적인 기대감을 동시에 전달했습니다.<br /><br /><strong>User-Centric Layout · 청중 중심의 구성</strong><br />대형 스크린 상영 환경을 고려하여 텍스트의 가독성을 최적화하고, 핵심 키워드 중심의 레이아웃을 통해 청중이 화자의 메시지에 집중할 수 있는 환경을 설계했습니다."
+      },
+      {
+        type: "text",
+        heading: "PROJECT REVIEW",
+        body: "<strong>단순한 보고서를 넘어, 속초의 미래를 생동감 있게 구현하다!</strong><br />본 프로젝트는 속초시의 거시적인 도시 계획과 구체적인 역세권 개발 사업을 시민 누구나 직관적으로 이해할 수 있도록 시각화한 사례입니다. 스튜디오본은 방대한 텍스트 데이터를 핵심적인 그래픽과 인포그래픽으로 재가공하여, 정보의 전달력과 설득력을 극대화했습니다. 특히 프로젝트 초기 기획 단계부터 최종 발표 환경(대형 스크린)까지 고려한 최적의 레이아웃 설계로 클라이언트가 상상하던 속초의 미래 청사진을 효과적으로 표현했습니다."
+      }
+    ]
   },
   {
     id: "05",
