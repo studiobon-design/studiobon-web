@@ -576,4 +576,80 @@
 
     filterBtns.forEach(btn => {
       btn.addEventListener("click", () => {
-        filterBtns.
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    function openModal(item) {
+      const visual = document.getElementById("modalVisual");
+      visual.style.background = item.cover ? `#eef0f4 url("${item.cover}") center/cover no-repeat` : item.bg;
+      document.getElementById("modalCode").textContent = item.id;
+      document.getElementById("modalCat").textContent = item.catLabel;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalDesc").textContent = item.summary || item.desc || "";
+      document.getElementById("modalClient").textContent = item.client;
+      document.getElementById("modalScope").textContent = item.scope;
+
+      const storyEl = document.getElementById("modalStory");
+      storyEl.innerHTML = (item.blocks || []).map(b => {
+        if (b.type === "text") {
+          return `
+            <div class="modal-text-block">
+              ${b.heading ? `<h4>${b.heading}</h4>` : ""}
+              <p>${b.body}</p>
+            </div>
+          `;
+        }
+        return `
+          <figure class="modal-figure">
+            <img src="${b.src}" alt="${b.caption || item.title}" loading="lazy" />
+            ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}
+          </figure>
+        `;
+      }).join("");
+
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const toast = document.getElementById("toast");
+    copyEmailBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText("bigtenlee@naver.com"); }
+      catch (e) {
+        const t = document.createElement("textarea");
+        t.value = "bigtenlee@naver.com";
+        document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t);
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuToggle.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    mobileMenu.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    renderPortfolio("all");
+  </script>
+</body>
+</html>
