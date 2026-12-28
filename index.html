@@ -715,51 +715,9 @@
   <div class="toast" id="toast">이메일 주소(bigtenlee@naver.com)가 복사되었습니다.</div>
 
   <script>
-    const portfolioItems = [
-      {
-        id: "01",
-        category: "print",
-        catLabel: "광고 & 프린트",
-        title: "2025년 하반기 속초 경제동향 보고서 책자 디자인 및 제작",
-        client: "속초시청 지역경제과 / 2026",
-        scope: "Editorial Design, Information Graphics, Print Production",
-        summary: "속초시청 지역경제과에서 의뢰한 '2025년 하반기 속초 경제동향 보고서' 책자의 전략적 편집 디자인과 인쇄 제작을 수행했습니다. 본 프로젝트는 기존 행정 보고서의 딱딱하고 복잡한 텍스트 중심 구성을 탈피하여, 지역 경제의 흐름과 주요 지표들을 정책 결정자 및 시민들이 직관적으로 이해할 수 있도록 시각적 스토리텔링을 적용한 정보 디자인 솔루션을 제안했습니다.",
-        bg: "linear-gradient(135deg, #f5f2eb, #eae3d4)",
-        cover: "./image/sokcho-economy-1.jpg",
-        blocks: [
-          { type: "image", src: "./image/sokcho-economy-1.jpg" },
-          { type: "image", src: "./image/sokcho-economy-2.jpg" },
-          { type: "image", src: "./image/sokcho-economy-3.jpg" },
-          { type: "image", src: "./image/sokcho-economy-4.jpg" },
-          { type: "image", src: "./image/sokcho-economy-5.jpg" },
-          { type: "image", src: "./image/sokcho-economy-6.jpg" },
-          { type: "image", src: "./image/sokcho-economy-7.jpg" },
-          { type: "image", src: "./image/sokcho-economy-8.jpg" },
-          { type: "image", src: "./image/sokcho-economy-9.jpg" },
-          { type: "image", src: "./image/sokcho-economy-10.jpg" },
-          {
-            type: "text",
-            heading: "DESIGN SOLUTION",
-            body: "<strong>Data Infographics · 맞춤형 인포그래픽</strong><br />통계 수치와 도표들을 시인성을 고려한 정교한 인포그래픽으로 재구축했습니다. 수산, 관광, 물가 등 복잡한 지표들을 데이터의 정확성을 기반으로 시각화하여 정보의 가독성과 데이터 인식 속도를 획기적으로 높였습니다."
-          },
-          {
-            type: "text",
-            heading: "Editorial Precision Grid · 신뢰감을 주는 편집 레이아웃",
-            body: "하반기 계절성을 반영한 디자인으로 신뢰성과 속초바다를 의미하는 딥 틸(Deep Teal) 컬러와 수확, 가을, 경제적 가치를 의미하는 골드(Gold) 컬러를 메인으로 사용하여 세련된 시각적 대비를 주었습니다. 가변형 폰트 시스템과 철저한 그리드 설계를 통해 정보가 많은 페이지에서도 시각적 피로도를 최소화하여 보기 편한 고퀄리티 보고서를 추구했습니다."
-          },
-          {
-            type: "text",
-            heading: "PROJECT REVIEW",
-            body: "정교한 데이터 비주얼 솔루션과 고해상도 인쇄 감리를 거쳐 시각적 심미성과 공공 행정의 기능성을 동시에 만족시키는 완성도 높은 결과물로 발간되었습니다. 지역 경제 현황을 명확하게 브랜딩한 스튜디오본의 대표적인 편집 디자인 사례입니다."
-          }
-        ]
-      },
-      { id: "02", category: "event", catLabel: "행사 미디어 & 영상", title: "성과 공유회 기념 다큐멘터리 및 식순 인쇄물", client: "공공기관 · 협회", scope: "기념영상 · 포스터 · 리플렛", desc: "행사의 메시지와 현장 인쇄물을 하나의 가이드로 묶어 완성도를 높였습니다.", bg: "linear-gradient(135deg, #f3f0f2, #e7dfe4)" },
-      { id: "03", category: "business", catLabel: "비즈니스 디자인", title: "관공서·기업 제안 및 발표 PPT 시스템", client: "공공·민간 발주처", scope: "발표 PPT · 도표 시스템", desc: "핵심 지표와 사업 구조를 빠르게 전달하는 발표용 프레젠테이션을 구축했습니다.", bg: "linear-gradient(135deg, #edf1f5, #dce4ee)" },
-      { id: "04", category: "business", catLabel: "비즈니스 디자인", title: "브랜드 아이덴티티(BI/CI) 및 웹 가이드", client: "로컬·전국 브랜드", scope: "BI/CI · 가이드 · 웹 관리", desc: "온·오프라인 접점에서 동일하게 유지되는 심볼과 타이포그래피 기준을 정립했습니다.", bg: "linear-gradient(135deg, #f2f3f5, #e3e6eb)" },
-      { id: "05", category: "print", catLabel: "광고 & 프린트", title: "패키지 디자인 및 제작 납품", client: "지역 특산·식품 브랜드", scope: "패키지 구조 · 인쇄 감리", desc: "진열 시인성과 보관 편의성을 고려한 패키지 설계 및 납품을 진행했습니다.", bg: "linear-gradient(135deg, #f5f2eb, #eae3d4)" },
-      { id: "06", category: "print", catLabel: "광고 & 프린트", title: "전시·거리 현수막 및 사인물 설치", client: "축제·행사 사무국", scope: "현수막 · 배너 · 현장 시공", desc: "동선 안내와 홍보 효과를 동시에 충족하는 옥외 그래픽을 제작·설치했습니다.", bg: "linear-gradient(135deg, #eef3f1, #dce7e2)" }
-    ];
+   <script src="./portfolio-data.js"></script>
+  <script>
+    const portfolioItems = window.portfolioItems || [];
 
     const partners = [
       { name: "골프존", src: "./image/partners/golfzon.png" },
