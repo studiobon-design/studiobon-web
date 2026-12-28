@@ -156,16 +156,46 @@
       width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
     }
 
-    .service-banner {
-      margin-top: 22px; background: var(--surface); border-radius: 18px; padding: 28px 32px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+   .service-footer-note {
+      margin-top: 52px;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
     }
-    .service-banner-copy { display: flex; flex-direction: column; gap: 6px; max-width: 720px; }
-    .service-banner-title { font-size: 1.08rem; font-weight: 700; color: var(--text); }
-    .service-banner-desc { font-size: 0.95rem; color: var(--muted); word-break: keep-all; }
+    .service-cert-img {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .service-note-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .service-note-desc {
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 780px;
+      word-break: keep-all;
+    }
     .about-link-btn {
-      padding: 13px 22px; border-radius: 10px; background: var(--text);
-      color: #ffffff; font-size: 0.9rem; font-weight: 600; white-space: nowrap;
+      padding: 13px 24px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .about-link-btn:hover { opacity: 0.9; }
 
@@ -265,7 +295,6 @@
       .br-pc { display: none; }
       section { padding: 52px 0; }
       .portfolio-grid, .services-grid { grid-template-columns: 1fr; }
-      .service-banner { padding: 24px; }
       .about-link-btn { width: 100%; text-align: center; }
       .footer-inner { grid-template-columns: 1fr; gap: 22px; }
       .footer-actions, .footer-btn { width: 100%; text-align: center; }
@@ -378,15 +407,19 @@
           </article>
         </div>
 
-       <div class="service-banner">
-          <div class="service-banner-copy">
-            <h3 class="service-banner-title">속초, 양양, 고성, 인제, 강릉 / 강원영동권</h3>
-            <p class="service-banner-desc">키비주얼 기획과 기념영상을 일원화하여 비용은 줄이고 행사의 격조를 극대화합니다. 속초, 양양, 고성, 인제, 강릉 / 강원영동권 관공서 및 협회, 단체, 기업 프로젝트를 중심으로 운영되고 있습니다.</p>
-            <img src="./studiobon-certificate-1.png" alt="한국디자인진흥원 인증산업디자인전문회사 제22362호, Red Dot Design Award 2010, Red Dot Award 2018" style="max-width:460px;width:100%;height:auto;margin-top:10px;border-radius:10px;background:#fff;padding:10px 14px;" />
+    <div class="service-footer-note">
+          <img
+            src="./studiobon-certificate-1.png"
+            alt="한국디자인진흥원 인증산업디자인전문회사 제22362호, Red Dot Design Award 2010, Red Dot Award 2018"
+            class="service-cert-img"
+          />
+          <div class="service-note-row">
+            <p class="service-note-desc">
+              키비주얼 기획과 기념영상을 일원화하여 비용은 줄이고 행사의 격조를 극대화합니다. 속초, 양양, 고성, 인제, 강릉 / 강원영동권 관공서 및 협회, 단체, 기업 프로젝트를 중심으로 운영되고 있습니다.
+            </p>
+            <a href="./about.html" class="about-link-btn">About STUDIO BON</a>
           </div>
-          <a href="./about.html" class="about-link-btn">About STUDIO BON</a>
         </div>
-      </div>
     </section>
   </main>
 
