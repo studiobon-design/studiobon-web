@@ -219,6 +219,9 @@
     .footer-brand { color: #ffffff; font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; }
     .footer-info p,
     .footer-contact-line { line-height: 1.7; }
+    .footer-sep { margin: 0 8px; }
+    .footer-contact-item { display: inline; white-space: nowrap; }
+    
     .footer-links {
       display: flex;
       flex-wrap: wrap;
@@ -451,8 +454,10 @@
       .portfolio-grid, .services-grid { grid-template-columns: 1fr; }
       .about-link-btn { width: 100%; text-align: center; }
       .footer-inner { flex-direction: column; align-items: flex-start; gap: 24px; }
-      .footer-logo-wrap { justify-content: flex-start; }
+      .footer-logo-wrap { order: -1; justify-content: flex-start; }
       .footer-logo { height: 88px; }
+      .footer-sep { display: none; }
+      .footer-contact-item { display: block; line-height: 1.75; }
       .modal-body { padding: 20px; }
       .modal-meta-grid { grid-template-columns: 1fr; }
       .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -603,9 +608,9 @@
           <p>주소. 강원도 속초시 청호로 8, 102-805</p>
         </div>
         <p class="footer-contact-line">
-          M. <span class="no-autolink">010-9681-6664</span> &nbsp;|&nbsp;
-          T. <span class="no-autolink">0507-1482-6665</span> &nbsp;|&nbsp;
-          E. <span class="no-autolink">bigtenlee@naver.com</span>
+          <span class="footer-contact-item">M. <span class="no-autolink">010-9681-6664</span></span><span class="footer-sep">|</span>
+          <span class="footer-contact-item">T. <span class="no-autolink">0507-1482-6665</span></span><span class="footer-sep">|</span>
+          <span class="footer-contact-item">E. <span class="no-autolink">bigtenlee@naver.com</span></span>
         </p>
         <div class="footer-links">
           <a
@@ -616,7 +621,7 @@
           >[사업자정보조회]</a>
           <button type="button" class="footer-btn" id="copyEmailBtn">이메일 주소 복사</button>
         </div>
-        <p class="footer-copy">© 2026 STUDIO BON INC. All rights reserved.</p>
+        <p class="footer-copy">© 2027 STUDIO BON INC. All rights reserved.</p>
       </div>
       <div class="footer-logo-wrap">
         <img src="./logo_2.png" alt="STUDIO BON" class="footer-logo" />
