@@ -354,7 +354,25 @@
       letter-spacing: -0.01em;
       text-align: center;
     }
+    
+#aboutModalBackdrop .modal-visual.has-cover {
+      position: relative;
+      background-size: cover;
+      background-position: center 45%;
+    }
+    #aboutModalBackdrop .modal-visual.has-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 19, 24, 0.28) 0%, rgba(17, 19, 24, 0.48) 100%);
+      pointer-events: none;
+    }
+    #aboutModalBackdrop .modal-visual.has-cover > * {
+      position: relative;
+      z-index: 1;
+    }
 
+    
     /* About Modal CTA (Right Aligned + iOS tel link fix) */
     .about-cta-row {
       display: flex;
@@ -592,7 +610,10 @@
   <!-- About Modal -->
   <div class="modal-backdrop" id="aboutModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
     <div class="modal-content">
-      <div class="modal-visual" style="background: var(--surface);">
+      <div
+        class="modal-visual has-cover"
+        style="background-image: url('./studiobon-about.jpg');"
+      >
         <button class="modal-close" id="aboutModalClose" aria-label="닫기">✕</button>
         <span class="work-thumb-code">ABOUT</span>
       </div>
