@@ -67,13 +67,27 @@ window.portfolioItems = [
   },
   {
     id: "03",
-    category: "business",
-    catLabel: "비즈니스 디자인",
-    title: "관공서·기업 제안 및 발표 PPT 시스템",
-    client: "공공·민간 발주처",
-    scope: "발표 PPT · 도표 시스템",
-    desc: "핵심 지표와 사업 구조를 빠르게 전달하는 발표용 프레젠테이션을 구축했습니다.",
-    bg: "linear-gradient(135deg, #edf1f5, #dce4ee)"
+    category: "event",
+    catLabel: "행사 미디어 & 영상",
+    title: "위대한 헌신에 답하다 : 속초시 상이군경회·고엽제전우회 지회장 인터뷰 및 통합보훈회관 소개",
+    client: "속초시청 보훈정책과 / 2026.06.25",
+    scope: "인터뷰 연출 · 기념영상 · 시설 기록",
+    summary: "속초시 통합보훈회관 개관과 6·25전쟁 기념을 연계해 제작한 영상으로, 속초시보훈단체연합회장(상이군경회 지회장)과 부회장(고엽제전우회 지회장)의 인터뷰 및 회관 공간을 담았습니다.",
+    bg: "linear-gradient(135deg, #1b1e24, #2d333d)",
+    cover: "./image/2026-625sokcho-2.jpg",
+    youtubeId: "7WJ598F4rAE",
+    blocks: [
+      {
+        type: "youtube",
+        youtubeId: "7WJ598F4rAE",
+        caption: "00:00 상이군경회 지회장 · 00:40 고엽제전우회 지회장 · 01:20 통합보훈회관 · 02:00 감사 인사"
+      },
+      {
+        type: "text",
+        heading: "PROJECT OVERVIEW",
+        body: "속초시보훈단체연합회 회장단 인터뷰와 통합보훈회관 내부 공간(사무실, 체력단련실, 힐링 라운지 등)을 기록한 6·25 연계 기념 영상입니다."
+      }
+    ]
   },
   {
     id: "04",
