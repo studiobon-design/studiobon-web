@@ -134,14 +134,49 @@ window.portfolioItems = [
     ]
   },
   {
-    id: "05",
-    category: "print",
-    catLabel: "광고 & 프린트",
-    title: "패키지 디자인 및 제작 납품",
-    client: "지역 특산·식품 브랜드",
-    scope: "패키지 구조 · 인쇄 감리",
-    desc: "진열 시인성과 보관 편의성을 고려한 패키지 설계 및 납품을 진행했습니다.",
-    bg: "linear-gradient(135deg, #f5f2eb, #eae3d4)"
+    id: "05", // 기존 ID와 겹치지 않게 조정하세요
+    category: "business",
+    catLabel: "비즈니스 디자인",
+    title: "속초 북부권 고도제한 해제 우수사례 프리젠테이션 기획 및 디자인",
+    client: "속초시청 기획예산과 / 2026",
+    scope: "전략기획 디자인 · 프리젠테이션 디자인 · 인포그래픽 · 데이터 시각화",
+    summary: "스튜디오본은 속초시청 기획예산과가 주관한 '속초 북부권 고도제한 전면 해제' 우수사례 경진대회의 전략 발표 자료를 기획 및 디자인했습니다. 본 프로젝트는 35년간 군사 규제로 묶여 낙후되었던 영랑동·장사동 일원의 피해 실태부터, 5,000억 원의 부대 이전 비용 한계를 깨고 '규제 범위 축소(반경 2km→500m)'라는 묘수로 전면 해제를 이끌어낸 극적인 행정 혁신 과정을 심사위원과 청중에게 설득력 있게 전달하는 데 집중했습니다.",
+    bg: "linear-gradient(135deg, #1b2230, #2f3b52)",
+    cover: "./image/sokcho-deregulation-22.jpg",
+    blocks: [
+      { type: "image", src: "./image/sokcho-deregulation-22.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-21.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-1.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-2.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-3.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-4.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-5.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-6.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-7.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-8.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-9.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-10.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-11.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-12.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-13.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-14.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-15.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-16.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-17.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-18.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-19.jpg" },
+      { type: "image", src: "./image/sokcho-deregulation-20.jpg" },
+      {
+        type: "text",
+        heading: "DESIGN KEYWORD",
+        body: "속초의 지역적 특색과 미래 지향적인 스마트 도시의 이미지를 결합하여, 신뢰감 있고 역동적인 'Visionary Sokcho'를 컨셉으로 디자인했습니다.<br /><br /><strong>Dynamic Data Narrative · 명확한 통찰과 데이터 시각화</strong><br />35년간 축적된 인구 유출과 앙각 규제의 기술적 한계를 입체적인 인포그래픽 맵과 단면 모식도로 압축 변환하여, 지표의 심각성을 직관적인 데이터 드라마로 전달했습니다.<br /><br /><strong>Decisive Tone & Bold Punch · 신뢰와 역동성을 주는 컬러 아이덴티티</strong><br />규제 돌파의 결단력과 미래 비전을 상징하는 하이 콘트라스트 비주얼 시스템을 적용하고, '5,000억 절감'과 '규제 축소'라는 승부수를 굵직한 타이포그래피 블록으로 각인시켰습니다.<br /><br /><strong>Audience-Targeted Visual Flow · 경진대회 심사위원 중심의 레이아웃</strong><br />현장 평가단과 심사위원의 시선 호흡을 계산하여 복잡한 법적 쟁점을 한눈에 관통하도록 슬라이드 템포와 시각적 위계를 정밀하게 제어했습니다."
+      },
+      {
+        type: "text",
+        heading: "PROJECT REVIEW",
+        body: "<strong>방대한 행정 기록을 심사위원을 단숨에 설득하는 명료한 승리의 비주얼 전략으로 재정의하다.</strong><br />본 프로젝트는 방대한 법률 조항과 협상 타임라인을 청중 누구나 1초 만에 납득할 수 있는 '위기-돌파-대반전'의 3막 구조로 기획·재가공한 사례입니다. 텍스트 위주의 공공 보고서를 심사위원의 마음을 움직이는 비주얼 스토리텔링 자료로 탈바꿈시켜, 관공서 핵심 전략 PT 분야에서 스튜디오본의 차별화된 기획력과 인포그래픽 디자인 역량을 입증했습니다."
+      }
+    ]
   },
   {
     id: "06",
