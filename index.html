@@ -311,14 +311,79 @@
     }
     .modal-text-block p:last-child { margin-bottom: 0; }
 
-    .about-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .about-chip { background: var(--bg); padding: 7px 13px; border-radius: 999px; font-size: 0.85rem; font-weight: 500; color: var(--text); }
-    .about-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .about-modal-btn {
-      padding: 12px 20px; border-radius: 10px; background: var(--text); color: #ffffff;
-      font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center;
+    /* Partner Logo Grid (About Modal) */
+    .partners-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
     }
-    .about-modal-btn.secondary { background: var(--surface); color: var(--text); }
+    .partner-slot {
+      background: #ffffff;
+      border-radius: 10px;
+      height: 68px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(17, 19, 24, 0.06);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .partner-slot:hover {
+      border-color: rgba(17, 19, 24, 0.16);
+      transform: translateY(-2px);
+    }
+    .partner-slot img {
+      max-width: 100%;
+      max-height: 36px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.72;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .partner-slot:hover img {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+    .partner-fallback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    /* About Modal CTA (Right Aligned + iOS tel link fix) */
+    .about-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .about-modal-btn,
+    .about-modal-btn:visited,
+    a[href^="tel"].about-modal-btn {
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: #111318;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-modal-btn:hover { opacity: 0.9; }
+    .about-modal-btn.secondary {
+      background: var(--surface);
+      color: var(--text) !important;
+      -webkit-text-fill-color: var(--text);
+    }
+    .about-modal-btn.secondary:hover { background: var(--surface-2); opacity: 1; }
 
     /* Toast */
     .toast {
@@ -347,6 +412,9 @@
       .footer-logo { height: 88px; }
       .modal-body { padding: 20px; }
       .modal-meta-grid { grid-template-columns: 1fr; }
+      .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-cta-row { justify-content: stretch; }
+      .about-cta-row .about-modal-btn { flex: 1; }
     }
   </style>
 </head>
@@ -618,8 +686,8 @@
       { id: "05", category: "print", catLabel: "광고 & 프린트", title: "패키지 디자인 및 제작 납품", client: "지역 특산·식품 브랜드", scope: "패키지 구조 · 인쇄 감리", desc: "진열 시인성과 보관 편의성을 고려한 패키지 설계 및 납품을 진행했습니다.", bg: "linear-gradient(135deg, #f5f2eb, #eae3d4)" },
       { id: "06", category: "print", catLabel: "광고 & 프린트", title: "전시·거리 현수막 및 사인물 설치", client: "축제·행사 사무국", scope: "현수막 · 배너 · 현장 시공", desc: "동선 안내와 홍보 효과를 동시에 충족하는 옥외 그래픽을 제작·설치했습니다.", bg: "linear-gradient(135deg, #eef3f1, #dce7e2)" }
     ];
-    
-const partners = [
+
+    const partners = [
       { name: "골프존", src: "./image/partners/golfzon.png" },
       { name: "K2", src: "./image/partners/k2.png" },
       { name: "한라건설", src: "./image/partners/halla.png" },
@@ -636,7 +704,7 @@ const partners = [
         </div>
       `).join("");
     }
-    
+
     const grid = document.getElementById("portfolioGrid");
     const filterBtns = document.querySelectorAll(".filter-btn");
 
