@@ -156,7 +156,7 @@
       width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
     }
 
-.service-footer-note {
+    .service-footer-note {
       margin-top: 40px;
       display: flex;
       flex-direction: column;
@@ -197,7 +197,7 @@
     }
     .about-link-btn:hover { opacity: 0.9; }
 
-    /* Footer (Black Background) */
+    /* Footer (Black Background, Left-Aligned Info) */
     footer {
       margin-top: 64px; padding: 52px 0 64px;
       background: #111318;
@@ -205,21 +205,46 @@
       font-size: 0.86rem;
     }
     .footer-inner {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 28px 40px;
-      align-items: start;
     }
-    .footer-brand { color: #ffffff; font-weight: 700; font-size: 0.96rem; margin-bottom: 10px; }
-    .footer-info p { margin-bottom: 4px; line-height: 1.7; }
-    .footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-    .footer-actions { display: flex; margin-top: 14px; }
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .footer-brand { color: #ffffff; font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; }
+    .footer-info p,
+    .footer-contact-line { line-height: 1.7; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .footer-biz-link {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-biz-link:hover { color: #ffffff; }
+    .footer-copy {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.48);
+    }
+    .footer-actions { display: flex; flex-shrink: 0; }
     .footer-btn {
       padding: 10px 18px; border-radius: 9px;
       background: #ffffff;
       color: #111318;
       font-size: 0.85rem; font-weight: 700;
       transition: opacity 0.2s ease;
+      white-space: nowrap;
     }
     .footer-btn:hover { opacity: 0.9; }
 
@@ -294,7 +319,7 @@
       section { padding: 52px 0; }
       .portfolio-grid, .services-grid { grid-template-columns: 1fr; }
       .about-link-btn { width: 100%; text-align: center; }
-      .footer-inner { grid-template-columns: 1fr; gap: 22px; }
+      .footer-inner { flex-direction: column; gap: 22px; }
       .footer-actions, .footer-btn { width: 100%; text-align: center; }
       .modal-body { padding: 20px; }
       .modal-meta-grid { grid-template-columns: 1fr; }
@@ -405,7 +430,7 @@
           </article>
         </div>
 
-    <div class="service-footer-note">
+        <div class="service-footer-note">
           <img
             src="./studiobon-certificate-1.png"
             alt="한국디자인진흥원 인증산업디자인전문회사 제22362호, Red Dot Design Award 2010, Red Dot Award 2018"
@@ -418,23 +443,35 @@
             <a href="./about.html" class="about-link-btn">About STUDIO BON</a>
           </div>
         </div>
+      </div>
     </section>
   </main>
 
   <footer id="contact">
     <div class="container footer-inner">
-      <div class="footer-info">
+      <div class="footer-left">
         <p class="footer-brand">STUDIO BON INC. 스튜디오본</p>
-        <p>대표자. 이대열 &nbsp;|&nbsp; 사업자등록번호. 873-10-01013</p>
-        <p>주소. 강원도 속초시 청호로 8, 102-805</p>
-      </div>
-      <div class="footer-contact">
-        <p>M. <span class="no-autolink">010-9681-6664</span></p>
-        <p>T. <span class="no-autolink">0507-1482-6665</span></p>
-        <p>E. <span class="no-autolink">bigtenlee@naver.com</span></p>
-        <div class="footer-actions">
-          <button type="button" class="footer-btn" id="copyEmailBtn">이메일 주소 복사</button>
+        <div class="footer-info">
+          <p>대표자. 이대열 &nbsp;|&nbsp; 사업자등록번호. 873-10-01013</p>
+          <p>주소. 강원도 속초시 청호로 8, 102-805</p>
         </div>
+        <p class="footer-contact-line">
+          M. <span class="no-autolink">010-9681-6664</span> &nbsp;|&nbsp;
+          T. <span class="no-autolink">0507-1482-6665</span> &nbsp;|&nbsp;
+          E. <span class="no-autolink">bigtenlee@naver.com</span>
+        </p>
+        <div class="footer-links">
+          <a
+            href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=8731001013"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-biz-link"
+          >[사업자정보조회]</a>
+        </div>
+        <p class="footer-copy">© 2027 STUDIO BON INC. All rights reserved.</p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="footer-btn" id="copyEmailBtn">이메일 주소 복사</button>
       </div>
     </div>
   </footer>
@@ -539,80 +576,4 @@
 
     filterBtns.forEach(btn => {
       btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderPortfolio(btn.dataset.filter);
-      });
-    });
-
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalClose = document.getElementById("modalClose");
-    function openModal(item) {
-      const visual = document.getElementById("modalVisual");
-      visual.style.background = item.cover ? `#eef0f4 url("${item.cover}") center/cover no-repeat` : item.bg;
-      document.getElementById("modalCode").textContent = item.id;
-      document.getElementById("modalCat").textContent = item.catLabel;
-      document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalDesc").textContent = item.summary || item.desc || "";
-      document.getElementById("modalClient").textContent = item.client;
-      document.getElementById("modalScope").textContent = item.scope;
-
-      const storyEl = document.getElementById("modalStory");
-      storyEl.innerHTML = (item.blocks || []).map(b => {
-        if (b.type === "text") {
-          return `
-            <div class="modal-text-block">
-              ${b.heading ? `<h4>${b.heading}</h4>` : ""}
-              <p>${b.body}</p>
-            </div>
-          `;
-        }
-        return `
-          <figure class="modal-figure">
-            <img src="${b.src}" alt="${b.caption || item.title}" loading="lazy" />
-            ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}
-          </figure>
-        `;
-      }).join("");
-
-      modalBackdrop.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      modalBackdrop.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-    modalClose.addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
-
-    const copyEmailBtn = document.getElementById("copyEmailBtn");
-    const toast = document.getElementById("toast");
-    copyEmailBtn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText("bigtenlee@naver.com"); }
-      catch (e) {
-        const t = document.createElement("textarea");
-        t.value = "bigtenlee@naver.com";
-        document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t);
-      }
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
-    });
-
-    const menuToggle = document.getElementById("menuToggle");
-    const mobileMenu = document.getElementById("mobileMenu");
-    menuToggle.addEventListener("click", () => {
-      const open = mobileMenu.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-    });
-    mobileMenu.querySelectorAll("a").forEach(a => {
-      a.addEventListener("click", () => {
-        mobileMenu.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    renderPortfolio("all");
-  </script>
-</body>
-</html>
+        filterBtns.
