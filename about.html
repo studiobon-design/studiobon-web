@@ -10,6 +10,7 @@
     :root {
       --bg: #ffffff;
       --surface: #f5f6f8;
+      --surface-2: #eceef2;
       --text: #111318;
       --muted: #525866;
       --dim: #7b8291;
@@ -21,23 +22,24 @@
     html, body {
       background: var(--bg); color: var(--text);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
       line-height: 1.7; overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
     a[href^="tel"], a[href^="mailto"], .no-autolink { color: inherit !important; text-decoration: none !important; }
-    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
     header {
       position: sticky; top: 0; z-index: 50;
       background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
-    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 74px; }
-    .brand { display: flex; align-items: center; height: 40px; flex-shrink: 0; }
-    .brand img { height: 32px; width: auto; display: block; object-fit: contain; }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 78px; }
+    .brand { display: flex; align-items: center; height: 46px; flex-shrink: 0; }
+    .brand img { height: 38px; width: auto; display: block; object-fit: contain; }
     nav { display: flex; align-items: center; gap: 28px; }
-    nav a { font-size: 0.92rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    nav a { font-size: 0.92rem; font-weight: 500; color: var(--muted); white-space: nowrap; transition: color 0.2s ease; }
     nav a.active, nav a:hover { color: var(--text); font-weight: 600; }
 
     .hamburger {
@@ -61,31 +63,85 @@
     }
     .mobile-menu a:last-child { border-bottom: none; }
 
-    main { padding: 72px 0 96px; }
-    .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; margin-bottom: 10px; }
-    h1 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.22; word-break: keep-all; }
-    .lead { margin-top: 16px; font-size: 1.04rem; color: var(--muted); max-width: 680px; word-break: keep-all; }
+    main { padding: 84px 0 96px; }
+    .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+    h1 { font-size: clamp(1.85rem, 3.8vw, 2.95rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.24; word-break: keep-all; }
+    .lead { margin-top: 16px; font-size: 1.05rem; color: var(--muted); max-width: 780px; word-break: keep-all; }
 
-    .blocks { margin-top: 52px; display: grid; gap: 24px; }
-    .block { background: var(--surface); border-radius: 20px; padding: 32px; }
-    .block h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
-    .block p { color: var(--muted); font-size: 0.96rem; margin-bottom: 10px; word-break: keep-all; }
+    .blocks { margin-top: 48px; display: grid; gap: 22px; }
+    .block { background: var(--surface); border-radius: 20px; padding: 34px; }
+    .block h2 { font-size: 1.28rem; font-weight: 700; margin-bottom: 14px; letter-spacing: -0.01em; }
+    .block p { color: var(--muted); font-size: 0.97rem; margin-bottom: 12px; word-break: keep-all; line-height: 1.75; }
     .block p:last-child { margin-bottom: 0; }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .chip { background: #ffffff; padding: 8px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 500; color: var(--text); }
+    .cert-box {
+      margin-top: 20px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cert-box img {
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .cert-caption {
+      font-size: 0.85rem;
+      color: var(--dim);
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip { background: #ffffff; padding: 9px 15px; border-radius: 999px; font-size: 0.88rem; font-weight: 500; color: var(--text); }
 
     .cta-row { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn-primary { padding: 13px 22px; border-radius: 10px; background: var(--text); color: #ffffff; font-size: 0.92rem; font-weight: 600; }
     .btn-secondary { padding: 13px 22px; border-radius: 10px; background: var(--surface); color: var(--text); font-size: 0.92rem; font-weight: 600; }
 
-    footer { border-top: 1px solid var(--line); padding: 36px 0 52px; color: var(--dim); font-size: 0.84rem; }
+    /* Footer (Black Background) */
+    footer {
+      margin-top: 64px; padding: 52px 0 64px;
+      background: #111318;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px 40px;
+      align-items: start;
+    }
+    .footer-brand { color: #ffffff; font-weight: 700; font-size: 0.96rem; margin-bottom: 10px; }
+    .footer-info p { margin-bottom: 4px; line-height: 1.7; }
+    .footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .footer-actions { display: flex; margin-top: 14px; }
+    .footer-btn {
+      padding: 10px 18px; border-radius: 9px;
+      background: #ffffff;
+      color: #111318;
+      font-size: 0.85rem; font-weight: 700;
+    }
+
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(18px);
+      background: var(--text); color: #ffffff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 640px) {
       nav { display: none; }
       .hamburger { display: inline-flex; }
-      main { padding: 48px 0 72px; }
+      .brand img { height: 34px; }
+      main { padding: 52px 0 72px; }
       .block { padding: 24px; }
+      .cert-box { padding: 18px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 22px; }
+      .footer-actions, .footer-btn { width: 100%; text-align: center; }
     }
   </style>
 </head>
@@ -121,22 +177,29 @@
     <div class="container">
       <p class="eyebrow">About Studio Bon</p>
       <h1>디자인을 넘어, 감동과 성공을 기록합니다.</h1>
-      <p class="lead">브랜드의 본질(BON)을 꿰뚫는 기획과 시각·영상 연출을 결합해 현장에서 작동하는 결과물을 만듭니다.</p>
+      <p class="lead">브랜드의 본질(BON)을 꿰뚫는 기획과 시각·영상 연출을 결합해, 무대 키비주얼부터 인쇄물·현수막·기념영상·QR 인터랙션까지 현장에서 작동하는 결과물을 만듭니다.</p>
 
       <div class="blocks">
         <section class="block">
           <h2>스튜디오본 | STUDIO BON</h2>
-          <p>시각 디자인과 영상 연출이 통합된 크리에이티브 솔루션을 제공합니다. 단순히 화면을 채우는 데 그치지 않고, 행사 기획부터 인터뷰·기념 영상 제작, 현장 스크린 운영까지 전 과정을 일원화합니다.</p>
-          <p>관공서, 협회, 단체의 주요 행사 및 기념 제작 파트너로서 기획 의도가 현장에서 끝까지 전달되도록 설계합니다.</p>
+          <p>시각 디자인과 영상 연출이 통합된 크리에이티브 솔루션을 제공합니다. 단순히 화면을 채우는 데 그치지 않고, 행사 기획부터 인터뷰 촬영, 기념 영상 제작, 현장 스크린 운영, 홍보물 일원화까지 전 과정을 통합 지원합니다.</p>
+          <p>키비주얼 기획과 기념영상을 일원화하여 비용은 줄이고 행사의 격조를 극대화합니다. 속초, 양양, 고성, 인제, 강릉 / 강원영동권 관공서 및 협회, 단체, 기업 프로젝트를 중심으로 운영되고 있습니다.</p>
         </section>
 
         <section class="block">
-          <h2>함께한 파트너 &amp; 이력</h2>
-          <p>기업 및 지자체 협업 경험을 바탕으로 강원영동권(속초·양양·고성·인제·강릉) 관공서 및 공공단체 프로젝트를 수행해 왔습니다.</p>
+          <h2>인증 &amp; 수상 · 파트너 이력</h2>
+          <p>공공 및 민간 현장에서 검증된 디자인 역량과 협업 경험을 바탕으로 신뢰할 수 있는 결과물을 납품합니다.</p>
+          <div class="cert-box">
+            <img src="./studiobon-certificate-1.png" alt="한국디자인진흥원 인증산업디자인전문회사 제22362호, Red Dot Design Award 2010, Red Dot Award 2018" />
+            <p class="cert-caption">한국디자인진흥원 인증산업디자인전문회사 제22362호 · Red Dot Design Award Winner 2010 · Red Dot Award Winner 2018</p>
+          </div>
           <div class="chips">
-            <span class="chip">한국디자인진흥원 산업디자인전문회사 인증</span>
-            <span class="chip">Red Dot Award 수상 이력 (2010 · 2018)</span>
-            <span class="chip">골프존 · K2 · 한라건설 · CJ대한통운 · 현대오토에버 협업 이력</span>
+            <span class="chip">골프존</span>
+            <span class="chip">K2</span>
+            <span class="chip">한라건설</span>
+            <span class="chip">CJ대한통운</span>
+            <span class="chip">현대오토에버</span>
+            <span class="chip">속초, 양양, 고성, 인제, 강릉 / 강원영동권 관공서·공공단체</span>
           </div>
         </section>
 
@@ -154,11 +217,25 @@
     </div>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>STUDIO BON INC. 스튜디오본 · 대표자. 이대열 · 사업자등록번호. 873-10-01013</p>
+  <footer id="contact">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p class="footer-brand">STUDIO BON INC. 스튜디오본</p>
+        <p>대표자. 이대열 &nbsp;|&nbsp; 사업자등록번호. 873-10-01013</p>
+        <p>주소. 강원도 속초시 청호로 8, 102-805</p>
+      </div>
+      <div class="footer-contact">
+        <p>M. <span class="no-autolink">010-9681-6664</span></p>
+        <p>T. <span class="no-autolink">0507-1482-6665</span></p>
+        <p>E. <span class="no-autolink">bigtenlee@naver.com</span></p>
+        <div class="footer-actions">
+          <button type="button" class="footer-btn" id="copyEmailBtn">이메일 주소 복사</button>
+        </div>
+      </div>
     </div>
   </footer>
+
+  <div class="toast" id="toast">이메일 주소(bigtenlee@naver.com)가 복사되었습니다.</div>
 
   <script>
     const menuToggle = document.getElementById("menuToggle");
@@ -172,6 +249,19 @@
         mobileMenu.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
       });
+    });
+
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const toast = document.getElementById("toast");
+    copyEmailBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText("bigtenlee@naver.com"); }
+      catch (e) {
+        const t = document.createElement("textarea");
+        t.value = "bigtenlee@naver.com";
+        document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t);
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
     });
   </script>
 </body>
