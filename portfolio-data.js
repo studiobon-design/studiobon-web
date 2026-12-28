@@ -6,9 +6,9 @@ window.portfolioItems = [
     category: "print", // event | business | print
     catLabel: "광고 & 프린트",
     title: "2025년 하반기 속초 경제동향 보고서 책자 디자인 및 제작",
-    client: "속초시청 지역경제과 / 2026",
+    client: "속초시 지역경제과 / 2026",
     scope: "Editorial Design, Information Graphics, Print Production",
-    summary: "속초시청 지역경제과에서 의뢰한 '2025년 하반기 속초 경제동향 보고서' 책자의 전략적 편집 디자인과 인쇄 제작을 수행했습니다. 본 프로젝트는 기존 행정 보고서의 딱딱하고 복잡한 텍스트 중심 구성을 탈피하여, 지역 경제의 흐름과 주요 지표들을 정책 결정자 및 시민들이 직관적으로 이해할 수 있도록 시각적 스토리텔링을 적용한 정보 디자인 솔루션을 제안했습니다.",
+    summary: "속초시 지역경제과에서 의뢰한 '2025년 하반기 속초 경제동향 보고서' 책자의 전략적 편집 디자인과 인쇄 제작을 수행했습니다. 본 프로젝트는 기존 행정 보고서의 딱딱하고 복잡한 텍스트 중심 구성을 탈피하여, 지역 경제의 흐름과 주요 지표들을 정책 결정자 및 시민들이 직관적으로 이해할 수 있도록 시각적 스토리텔링을 적용한 정보 디자인 솔루션을 제안했습니다.",
     bg: "linear-gradient(135deg, #f5f2eb, #eae3d4)",
     cover: "./image/sokcho-economy-1.jpg",
     blocks: [
@@ -44,9 +44,9 @@ window.portfolioItems = [
     category: "event",
     catLabel: "행사 미디어 & 영상",
     title: "속초 참전용사 이야기 : 6.25전쟁 동부전선 전투, 속초 수복 스토리 - 속초시 6.25전쟁 기념식 영상",
-    client: "속초시청 / 2026.06.25",
+    client: "속초시 보훈정책과 / 2026.06.25",
     scope: "AI 애니메이션 · 인터뷰 연출 · 기념영상",
-    summary: "속초 동부전선 수복 작전을 AI 애니메이션으로 복원하고 참전용사의 육성 증언을 담은 6·25전쟁 기념 다큐멘터리 영상입니다.",
+    summary: "속초 동부전선 수복 작전을 AI 애니메이션으로 복원하고 참전용사의 육성 증언을 담은 속초의 6·25전쟁 기념 다큐멘터리 영상입니다.",
     bg: "linear-gradient(135deg, #1b1e24, #2d333d)",
     cover: "./image/2026-625sokcho.jpg",
     youtubeId: "qQAaVo2SL88",
