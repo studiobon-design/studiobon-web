@@ -39,15 +39,29 @@ window.portfolioItems = [
       }
     ]
   },
-  {
-    id: "02",
+ {
+    id: "02", // 기존 ID와 겹치지 않게 조정
     category: "event",
     catLabel: "행사 미디어 & 영상",
-    title: "성과 공유회 기념 다큐멘터리 및 식순 인쇄물",
-    client: "공공기관 · 협회",
-    scope: "기념영상 · 포스터 · 리플렛",
-    desc: "행사의 메시지와 현장 인쇄물을 하나의 가이드로 묶어 완성도를 높였습니다.",
-    bg: "linear-gradient(135deg, #f3f0f2, #e7dfe4)"
+    title: "속초 참전용사 이야기 : 속초시 6.25전쟁 기념 영상",
+    client: "속초시청 / 2026",
+    scope: "인터뷰 연출 · 기념영상 · 현장 송출",
+    summary: "속초 6·25 참전용사의 기록과 현장 상영용 기념 영상을 제작했습니다.",
+    bg: "linear-gradient(135deg, #1b1e24, #2d333d)",
+    cover: "./image/2026-625sokcho.jpg",
+    youtubeId: "여기에_유튜브_영상_ID",
+    blocks: [
+      {
+        type: "youtube",
+        youtubeId: "여기에_유튜브_영상_ID",
+        caption: "속초 6·25 참전용사 기념 영상 (YouTube)"
+      },
+      {
+        type: "text",
+        heading: "PROJECT OVERVIEW",
+        body: "현장 스크린 상영과 온라인 아카이브를 함께 고려해 인터뷰 구성과 자막·타이포그래피를 설계했습니다."
+      }
+    ]
   },
   {
     id: "03",
