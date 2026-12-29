@@ -10,7 +10,7 @@ window.portfolioItems = [
     scope: "Key Visual Design · Print & Editorial · Outdoor Advertising (포스터, 리플렛, 배너, 현수막)",
     summary: "속초문화예술회관 기획공연 '2027 금난새와 함께하는 새해맞이 음악회'의 통합 홍보 비주얼 및 옥외광고를 제작했습니다. 신년 일출의 기운을 그라데이션으로 풀어낸 배경과 '2027' 연도 표기를 중심으로 지휘·해설 금난새와 뉴월드 필하모닉 오케스트라, 협연진의 품격을 담아 포스터, 리플렛, 배너, 현수막 전반에 일관된 아이덴티티를 구축했습니다.",
     bg: "linear-gradient(135deg, #161826, #3b2736)",
-    cover: "./image/2027-knsshow-2.jpg",
+    cover: "./image/2027-knsshow-1.jpg",
     blocks: [
       { type: "image", src: "./image/2027-knsshow-1.jpg" },
       { type: "image", src: "./image/2027-knsshow-2.jpg" },
