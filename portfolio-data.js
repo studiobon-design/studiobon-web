@@ -244,5 +244,38 @@ window.portfolioItems = [
         body: "디자인의 심미성과 사용자의 편의성을 완벽하게 결합한 결과, 까다로운 홈쇼핑 타겟 소비자층의 폭발적인 반응을 이끌어내며 방송마다 연이은 '전회 완판'의 신화를 기록했습니다. 디자인 에이전시로서의 크리에이티브가 브랜드의 커머셜한 성공으로 직결됨을 증명한 스튜디오본의 대표 라이프스타일 제품 디자인 사례입니다."
       }
     ]
+  },
+  {
+    id: "08",
+    category: "print",
+    catLabel: "광고 & 프린트",
+    title: "한국안전학회 재난안전기술인증 통합 홍보물 및 옥외광고 디자인",
+    client: "사단법인 한국안전학회 (KOSOS) / 2024",
+    scope: "Graphic Design, Key Visual Planning, Outdoor Advertising, Ad & Print Media · 홍보 포스터, 온라인 배너, 입식배너, 리플렛",
+    summary: "저희 스튜디오본은 사단법인 한국안전학회에서 주관하는 '재난안전기술인증' 제도의 인지도를 높이고 가치를 전파하기 위한 통합 홍보 비주얼 및 옥외광고를 기획·제작했습니다. 본 프로젝트는 학회의 공신력 있는 이미지를 유지하면서도, '재난안전인증을 통해 우리가 살아가는 도시와 사회를 안전하게 수호한다'는 핵심 메시지를 대중에게 직관적이고 강력하게 각인시키는 것을 목표로 진행되었습니다.",
+    bg: "linear-gradient(135deg, #1b365d, #3b6998)",
+    cover: "./image/kosos-1.png",
+    blocks: [
+      { type: "image", src: "./image/kosos-1.png" },
+      { type: "image", src: "./image/kosos-2.jpg" },
+      { type: "image", src: "./image/kosos-3.jpg" },
+      { type: "image", src: "./image/kosos-4.png" },
+      { type: "image", src: "./image/kosos-5.jpg" },
+      { type: "image", src: "./image/kosos-6.jpg" },
+      { type: "image", src: "./image/kosos-7.jpg" },
+      { type: "image", src: "./image/kosos-8.jpg" },
+      { type: "image", src: "./image/kosos-9.jpg" },
+      { type: "image", src: "./image/kosos-10.jpg" },
+      {
+        type: "text",
+        heading: "DESIGN SOLUTION",
+        body: "<strong>01. Shielding City Graphic Concept (도시를 수호하는 안전 쉴드 비주얼)</strong><br />예측 불가능한 자연재해와 재난을 상징하는 거친 번개 레이아웃과, 이를 단단하게 막아내며 도시를 감싸 안는 '둥근 안전인증 쉴드(Shield)'의 대비를 키 비주얼로 설정했습니다. 안전인증 기술을 통해 완성되는 미래 지향적이고 평화로운 도심의 전경을 입체적인 그래픽 합성 기법으로 표현하여, '안전인증으로 도시를 지킨다'는 기획 의도를 시각적으로 명확히 전달했습니다.<br /><br /><strong>02. High-Contrast Urban Branding (도시 환경을 고려한 옥외 광고 설계)</strong><br />풍수해, 기상재난, 감염병 등 다소 무겁고 복잡할 수 있는 8대 재난안전 분류 체계를 하단 영역에 정돈된 라인 아이콘과 컴포넌트 형태로 배치했습니다. 옥외광고 매체의 특성을 고려하여, 멀리서도 한국안전학회의 로고와 인증마크, 온라인 신청 안내 영역(QR/검색창)이 한눈에 들어오도록 가시성과 정보 전달력을 극대화한 레이아웃을 완성했습니다."
+      },
+      {
+        type: "text",
+        heading: "PROJECT REVIEW",
+        body: "대형 옥외 빌보드 광고 및 공공 게시대 등 오프라인 주요 거점 매체에 최적화된 핏으로 설치되어, 학회의 전문성과 제도의 필요성을 대중에게 성공적으로 신뢰감 있게 전달했습니다. 공공성과 안전이라는 무거운 주제를 세련되고 역동적인 크리에이티브 그래픽으로 풀어내어, 스튜디오본만의 완성도 높은 시각 디자인 솔루션 역량을 입증한 대표적인 광고 디자인 사례입니다."
+      }
+    ]
   }
 ];
