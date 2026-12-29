@@ -5,6 +5,38 @@ window.portfolioItems = [
     id: "01",
     category: "print", // event | business | print | product
     catLabel: "광고 & 프린트",
+    title: "2027 금난새와 함께하는 새해맞이 음악회 홍보물 및 옥외광고 디자인",
+    client: "속초시 (속초문화예술회관) / 2027.01.22",
+    scope: "Key Visual Design · Print & Editorial · Outdoor Advertising (포스터, 리플렛, 배너, 현수막)",
+    summary: "속초문화예술회관 기획공연 '2027 금난새와 함께하는 새해맞이 음악회'의 통합 홍보 비주얼 및 옥외광고를 제작했습니다. 지휘·해설 금난새와 뉴월드 필하모닉 오케스트라, 협연진의 품격을 살린 키비주얼을 바탕으로 포스터, 리플렛, 입식배너, 현수막 등 현장·거리 매체 전반에 일관된 아이덴티티를 적용했습니다.",
+    bg: "linear-gradient(135deg, #161826, #3b2736)",
+    cover: "./image/2027-knsshow-2.jpg",
+    blocks: [
+      { type: "image", src: "./image/2027-knsshow-2.jpg" },
+      { type: "image", src: "./image/2027-knsshow-1.jpg" },
+      { type: "image", src: "./image/2027-knsshow-3.jpg" },
+      { type: "image", src: "./image/2027-knsshow-4.jpg" },
+      { type: "image", src: "./image/2027-knsshow-5.jpg" },
+      { type: "image", src: "./image/2027-knsshow-6.jpg" },
+      { type: "image", src: "./image/2027-knsshow-7.jpg" },
+      { type: "image", src: "./image/2027-knsshow-8.jpg" },
+      { type: "image", src: "./image/2027-knsshow-9.jpg" },
+      {
+        type: "text",
+        heading: "PERFORMANCE INFO",
+        body: "<strong>일시</strong> 2027. 1. 22. (금) 19:30<br /><strong>장소</strong> 속초문화예술회관 대공연장<br /><strong>출연</strong> 지휘·해설 금난새 · 뉴월드 필하모닉 오케스트라 · 피아노 임현진 · 바이올린 최수진 · 기타 지익환 · 하모니카 이윤석<br /><strong>안내</strong> 티켓오픈 2026. 12. 29.(화) 10시 · 관람료 20,000원(속초시민 50% 할인) · 초등학생 이상 관람가 · 주최/주관 속초시"
+      },
+      {
+        type: "text",
+        heading: "DESIGN SOLUTION",
+        body: "<strong>01. Concert Key Visual & Hierarchy</strong><br />새해 기획공연의 무게감과 대중적 친근함을 동시에 담기 위해 인물·오케스트라·협연진 컷을 층위별로 구성하고, 일시·장소·예매 QR 정보를 하단 바에 명확히 정돈했습니다.<br /><br /><strong>02. Multi-Format Print & Outdoor Rollout</strong><br />세로형 포스터와 온라인·모바일 고지, 리플렛 내지 구성, X배너/입식배너, 가로형 현수막 목업까지 매체별 시인성과 비율을 맞춰 확장했습니다."
+      }
+    ]
+  },
+  {
+    id: "02",
+    category: "print", // event | business | print | product
+    catLabel: "광고 & 프린트",
     title: "2025년 하반기 속초 경제동향 보고서 책자 디자인 및 제작",
     client: "속초시 지역경제과 / 2026",
     scope: "Editorial Design, Information Graphics, Print Production",
@@ -40,7 +72,7 @@ window.portfolioItems = [
     ]
   },
   {
-    id: "02",
+    id: "03",
     category: "event",
     catLabel: "행사 미디어 & 영상",
     title: "속초 참전용사 이야기 : 6.25전쟁 동부전선 전투, 속초 수복 스토리 - 속초시 6.25전쟁 기념식 영상",
@@ -66,7 +98,7 @@ window.portfolioItems = [
     ]
   },
   {
-    id: "03",
+    id: "04",
     category: "event",
     catLabel: "행사 미디어 & 영상",
     title: "위대한 헌신에 답하다 : 속초시 상이군경회·고엽제전우회 지회장 인터뷰 및 통합보훈회관 소개",
@@ -90,7 +122,7 @@ window.portfolioItems = [
     ]
   },
   {
-    id: "04",
+    id: "05",
     category: "business",
     catLabel: "비즈니스 디자인",
     title: "콤팩트시티 속초 시정보고회 전략 기획 및 프리젠테이션 디자인",
@@ -134,7 +166,7 @@ window.portfolioItems = [
     ]
   },
   {
-    id: "05",
+    id: "06",
     category: "business",
     catLabel: "비즈니스 디자인",
     title: "속초 북부권 고도제한 해제 우수사례 프리젠테이션 기획 및 디자인",
@@ -177,7 +209,7 @@ window.portfolioItems = [
     ]
   },
   {
-    id: "06",
+    id: "07",
     category: "print",
     catLabel: "광고 프린팅",
     title: "19세기 몽마르트 화가들 레플리카전 홍보물 디자인",
@@ -208,7 +240,7 @@ window.portfolioItems = [
     ]
   },
   {
-    id: "07",
+    id: "08",
     category: "product",
     catLabel: "제품 디자인",
     title: "현대홈쇼핑 알레보(Allevo) 스타일 팟 제품 디자인",
@@ -246,7 +278,7 @@ window.portfolioItems = [
     ]
   },
   {
-    id: "08",
+    id: "09",
     category: "print",
     catLabel: "광고 & 프린트",
     title: "한국안전학회 재난안전기술인증 통합 홍보물 및 옥외광고 디자인",
