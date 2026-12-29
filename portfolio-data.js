@@ -207,4 +207,49 @@ window.portfolioItems = [
       }
     ]
   },
+  {
+    id: "07",
+    category: "product", // 새 카테고리: 제품 디자인
+    categoryLabel: "PRODUCT DESIGN",
+    title: "현대홈쇼핑 알레보(Allevo) 스타일 팟 제품 디자인",
+    client: "현대홈쇼핑 (Hyundai Home Shopping)",
+    year: "2018",
+    service: "Product Design, Brand Concept Planning, CMF(Color·Material·Finishing) Strategy",
+    thumbnail: "./image/hdh-allevo-1.jpg",
+    summary: "스튜디오본은 현대홈쇼핑의 프리미엄 리빙 브랜드 '알레보(Allevo)'와 협업하여 단순한 조리 도구를 넘어 주방의 미학을 완성하는 '스타일 팟(Style Pots)' 디자인 콘셉트를 개발했습니다. 획일화된 냄비 디자인 시장에서 명품 매거진에 등장할 법한 고급스러운 오브제 감성을 주방 용품에 과감히 도입했으며, 압도적인 차별성을 바탕으로 론칭 이후 지속적인 완판 기록을 세우며 메가 히트를 기록한 프로젝트입니다.",
+    tags: [
+      "디자인스튜디오본", "스튜디오본", "제품디자인", "제품디자인회사", "라이프스타일디자인",
+      "주방용품디자인", "냄비디자인", "현대홈쇼핑알레보", "알레보냄비", "스타일팟",
+      "리빙브랜드", "쿡웨어디자인", "3D렌더링", "오브제디자인", "프리미엄굿즈",
+      "디자인에이전시", "산업디자인", "산업디자인회사", "홈쇼핑완판", "패키지디자인",
+      "속초디자인", "강원도제품디자인"
+    ],
+    details: [
+      { type: "image", src: "./image/hdh-allevo-1.jpg" },
+      { type: "image", src: "./image/hdh-allevo-4.jpg" },
+      { type: "image", src: "./image/hdh-allevo-5.jpg" },
+      { type: "image", src: "./image/hdh-allevo-6.jpg" },
+      { type: "image", src: "./image/hdh-allevo-7.jpg" },
+      { type: "image", src: "./image/hdh-allevo-8.jpg" },
+      { type: "image", src: "./image/hdh-allevo-9.jpg" },
+      { type: "image", src: "./image/hdh-allevo-10.jpg" },
+      { type: "image", src: "./image/hdh-allevo-11.jpg" },
+      { type: "image", src: "./image/hdh-allevo-12.jpg" },
+      { type: "image", src: "./image/hdh-allevo-13.jpg" },
+      { type: "image", src: "./image/hdh-allevo-14.jpg" },
+      { type: "image", src: "./image/hdh-allevo-15.jpg" },
+      { type: "image", src: "./image/hdh-allevo-16.jpg" },
+      { type: "image", src: "./image/hdh-allevo-17.jpg" },
+      {
+        type: "text",
+        heading: "DESIGN SOLUTION",
+        body: "01. Premium Object Identity (명품적 오브제 도입)\n기존 주방용품의 투박한 형태를 탈피하고 시크한 매트 딥 네이비 톤의 바디와 정교하게 정제된 로즈골드 메탈릭 텍스처를 손잡이와 노브에 매칭했습니다. 기능적 도구에 머무르던 냄비를 식탁 위 분위기를 주도하는 하나의 '테이블웨어 오브제'로 격상시키는 비주얼 솔루션을 제안했습니다.\n\n02. Smart Stacking System (적층 보관을 통한 공간 최적화)\n아름다운 조형미를 유지하면서도 현대 주방의 공간 효율성을 극대화하기 위해 '스태킹(Stacking)' 보관 구조를 설계했습니다. 크기별로 냄비가 내부에 안정적으로 포개어지도록 정밀 조율하여, 수납 시 차지하는 부피를 최소화하고 그 자체로 주방 한 켠의 감각적인 디스플레이가 되도록 유도했습니다."
+      },
+      {
+        type: "text",
+        heading: "PROJECT REVIEW",
+        body: "디자인의 심미성과 사용자의 편의성을 완벽하게 결합한 결과, 까다로운 홈쇼핑 타겟 소비자층의 폭발적인 반응을 이끌어내며 방송마다 연이은 '전회 완판'의 신화를 기록했습니다. 디자인 에이전시로서의 크리에이티브가 브랜드의 커머셜한 성공으로 직결됨을 증명한 스튜디오본의 대표 라이프스타일 제품 디자인 사례입니다."
+      }
+    ]
+  },
 ];
