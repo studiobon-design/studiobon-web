@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://studiobon.kr/" />
   <meta property="og:image" content="https://studiobon.kr/studiobon-about.jpg" />
   <link rel="canonical" href="https://studiobon.kr/" />
-<link rel="icon" type="image/png" href="./favicon-black.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" href="./favicon-black.png" media="(prefers-color-scheme: light)" />
   <link rel="icon" type="image/png" href="./favicon-white.png" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -133,8 +133,14 @@
     .work-card {
       background: var(--surface); border-radius: 16px; overflow: hidden;
       cursor: pointer; transition: transform 0.25s ease, background 0.25s ease;
+      display: flex; flex-direction: column;
     }
     .work-card:hover { transform: translateY(-4px); background: var(--surface-2); }
+    .work-thumb {
+      aspect-ratio: 4 / 3; width: 100%; flex-shrink: 0; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background-size: cover; background-position: center; position: relative;
+    }
     .work-thumb.has-cover::after {
       content: none;
     }
@@ -230,7 +236,7 @@
     .footer-contact-line { line-height: 1.7; }
     .footer-sep { margin: 0 8px; }
     .footer-contact-item { display: inline; white-space: nowrap; }
-    
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
@@ -807,7 +813,8 @@
     const modalClose = document.getElementById("modalClose");
     function openModal(item) {
       const visual = document.getElementById("modalVisual");
-visual.style.background = item.cover ? `linear-gradient(180deg, rgba(17, 19, 24, 0.25) 0%, rgba(17, 19, 24, 0.55) 100%), #eef0f4 url("${item.cover}") center/cover no-repeat` : item.bg;      document.getElementById("modalCode").textContent = item.id;
+      visual.style.background = item.cover ? `linear-gradient(180deg, rgba(17, 19, 24, 0.25) 0%, rgba(17, 19, 24, 0.55) 100%), #eef0f4 url("${item.cover}") center/cover no-repeat` : item.bg;
+      document.getElementById("modalCode").textContent = item.id;
       document.getElementById("modalCat").textContent = item.catLabel;
       document.getElementById("modalTitle").textContent = item.title;
       document.getElementById("modalDesc").textContent = item.summary || item.desc || "";
