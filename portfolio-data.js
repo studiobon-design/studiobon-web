@@ -274,6 +274,38 @@ window.portfolioItems = [
   },
   {
     id: "09",
+    category: "product", // event | business | print | product
+    catLabel: "제품 디자인",
+    title: "미국 TOFUDEE 두부 프레스 제품 디자인 및 양산 글로벌 컨설팅",
+    client: "TOFUDEE (USA) / 2020",
+    scope: "제품 디자인, CMF 전략, 기구설계 가이드라인, 글로벌 양산 소싱",
+    summary: "스튜디오본은 미국 홈리빙 전문 브랜드 '토푸디(TOFUDEE)'로부터 의뢰를 받아 혁신적인 주방 디바이스인 '두부 프레스(Tofu Press)'의 제품 디자인 및 글로벌 양산 통합 컨설팅을 수행했습니다. 본 프로젝트는 주방의 미학을 완성하는 모던한 오브제 감성의 비주얼 솔루션을 정립하는 것을 넘어, 기구설계 인프라 가이드라인 수립과 중국 현지 생산 공장 매칭 및 글로벌 공급망(SCM) 조율까지 올인원으로 해결한 에이전시 턴키(Turn-key) 프로세스로 진행되었습니다.",
+    bg: "linear-gradient(135deg, #2d3e34, #5c7c66)",
+    cover: "./image/2020-tofudee-1.jpg",
+    blocks: [
+      { type: "image", src: "./image/2020-tofudee-1.jpg" },
+      { type: "image", src: "./image/2020-tofudee-2.jpg" },
+      { type: "image", src: "./image/2020-tofudee-3.jpg" },
+      { type: "image", src: "./image/2020-tofudee-4.jpg" },
+      { type: "image", src: "./image/2020-tofudee-5.jpg" },
+      { type: "image", src: "./image/2020-tofudee-6.jpg" },
+      { type: "image", src: "./image/2020-tofudee-7.jpg" },
+      { type: "image", src: "./image/2020-tofudee-8.jpg" },
+      { type: "image", src: "./image/2020-tofudee-9.jpg" },
+      {
+        type: "text",
+        heading: "DESIGN SOLUTION",
+        body: "<strong>01. Minimalist Object Aesthetics (주방의 격을 높이는 미니멀 오브제 디자인)</strong><br />기존 시장에 존재하던 투박하고 기계적인 형태의 주방 용품 스타일을 완전히 탈피했습니다. 깨끗하고 건강한 인상을 주는 화이트 톤과 내부가 투명하게 들여다보이는 산뜻한 그린 컬러의 대비를 통해, 싱크대나 테이블 위에 올려두는 것만으로도 공간의 심미성을 높여주는 인테리어 오브제 감성의 디자인을 구현했습니다.<br /><br /><strong>02. Global Production Architecture (기구설계 가이드 및 해외 생산 라인 매칭)</strong><br />스튜디오본의 역량은 시각적 크리에이티브에만 머물지 않았습니다. 해외 제조 환경을 고려하여 제품의 조립 구조와 부품 간 단차를 최소화하는 정밀 기구설계 가이드를 직접 수립했습니다. 이후 신뢰도가 검증된 중국 현지 OEM/ODM 제조 공장 네트워크를 발굴 및 연결하고 매끄러운 소통 가이드를 제공하여, 프로토타입에서 최종 양산 제품화까지의 리드 타임을 획기적으로 단축시켰습니다."
+      },
+      {
+        type: "text",
+        heading: "PROJECT REVIEW",
+        body: "디자인의 완성도와 기능적인 양산 실효성을 동시에 만족시킨 완성도 높은 마스터피스로 출시되어, 미국 현지 마켓 및 글로벌 홈리빙 시장에서 탄탄한 경쟁력을 확보했습니다. 국내외를 아우르는 글로벌 클라이언트의 까다로운 요구사항을 완벽히 소화하는 것은 물론, 단순 외형 디자인을 넘어 '기획-기구설계-해외 생산 라인 구축'으로 이어지는 하이엔드 제품 브랜딩 및 엔지니어링 솔루션 파워를 증명한 스튜디오본의 대표적인 제품 디자인 포트폴리오입니다."
+      }
+    ]
+  },
+  {
+    id: "10",
     category: "print",
     catLabel: "광고 & 프린트",
     title: "한국안전학회 재난안전기술인증 통합 홍보물 및 옥외광고 디자인",
